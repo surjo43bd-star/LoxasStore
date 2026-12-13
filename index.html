@@ -423,7 +423,7 @@ function exportCSV(){
    wrap.appendChild(cover);
    const info=document.createElement('div');info.className='sukami-info';
    const tag=document.createElement('div');tag.className='tag';tag.textContent='BDBC_RRR ORIGINAL COLLECTION';
-   const title=document.createElement('h2');title.textContent=p.title;
+   const title=document.createElement('h2');title.textContent=p.id==='sukami-1'?'SUKAMI':p.title;
    const desc=document.createElement('p');desc.className='description';desc.textContent=p.description||'Discover the next chapter of the SUKAMI universe.';
    const price=document.createElement('div');price.className='sukami-price';price.textContent=cash(p.price);
    if(Number(p.oldPrice)>Number(p.price)){const old=document.createElement('del');old.className='sukami-old-price';old.textContent=cash(p.oldPrice);price.appendChild(old)}
