@@ -11,7 +11,7 @@
 const PASS='BDBC2026',CK='sukami_catalog_v1',SK='sukami_store_settings_v1',OK='bdbc_rrr_orders_v1';let editId=null,coverData='';
 const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'',available:true}];
 const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}};
-const catalog=()=>{const a=read(CK,null);return Array.isArray(a)&&a.length?a:seed.slice()};
+const catalog=()=>{const a=read(CK,null);return Array.isArray(a)?a:seed.slice()};
 function login(){if(code.value===PASS){sessionStorage.setItem('sukami_admin','yes');show()}else error.textContent='Incorrect access code.'}
 function show(){loginBox();render();loadSettings();renderOrders()}
 function loginBox(){document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide')}
