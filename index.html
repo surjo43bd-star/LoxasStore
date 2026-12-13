@@ -98,6 +98,7 @@ th{background:#f7f5f0}
  footer{flex-direction:column}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -398,6 +399,9 @@ function exportCSV(){
 <script>
 /* SUKAMI dynamic catalog — preserves the original premium featured layout */
 (()=>{
+ const SUPABASE_URL='https://snrwlpcubopgrzizdphc.supabase.co';
+ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNucndscGN1Ym9wZ3J6aXpkcGhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTcxNzMsImV4cCI6MjExMjczMzE3M30.fcRPspl8iNMs3sZBussJLx0DUc8fefKao7aT7OQO9nM';
+ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  const CK='sukami_catalog_v1',SK='sukami_store_settings_v1',OK='bdbc_rrr_orders_v1';
  const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'sukami-cover.webp',available:true}];
  const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}};
@@ -459,18 +463,24 @@ function exportCSV(){
   if(first)openFor(first.id);else alert('No comics are currently available.');
  };
  /* One capture handler only: saves the selected comic and its correct price. */
- document.addEventListener('submit',e=>{
+ document.addEventListener('submit',async e=>{
   if(!e.target||e.target.id!=='orderForm')return;
   e.preventDefault();e.stopImmediatePropagation();
   const p=catalog().find(x=>x.id===document.getElementById('orderModal').dataset.comic);
   if(!p)return;
   const q=Math.max(1,Math.min(99,Number(document.getElementById('quantity').value)||1));
   const s=settings(),fee=s.freeDelivery===false?Number(s.deliveryCharge||0):0;
-  const order={id:'SK'+Date.now().toString().slice(-8),name:document.getElementById('customerName').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('customerAddress').value.trim(),comicId:p.id,comicTitle:p.title,quantity:q,unitPrice:Number(p.price)||0,delivery:fee,total:(Number(p.price)||0)*q+fee,status:'Pending',date:new Date().toLocaleString()};
-  if(!order.name||!order.phone||!order.address){alert('Please complete all fields.');return}
-  const orders=read(OK,[]);orders.unshift(order);localStorage.setItem(OK,JSON.stringify(orders));
-  e.target.reset();document.getElementById('orderModal').classList.remove('show');
-  alert('Order saved in this browser only.');
+  const order={customer_name:document.getElementById('customerName').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('customerAddress').value.trim(),comic_id:p.id,comic_title:p.title,quantity:q,unit_price:Number(p.price)||0,delivery_fee:fee,total:(Number(p.price)||0)*q+fee,status:'Pending'};
+  if(!order.customer_name||!order.phone||!order.address){alert('Please complete all fields.');return}
+  const submit=e.target.querySelector('button[type="submit"]');
+  if(submit){submit.disabled=true;submit.textContent='SUBMITTING...'}
+  try{
+   const {error}=await db.from('sukami_orders').insert(order);
+   if(error)throw error;
+   e.target.reset();document.getElementById('orderModal').classList.remove('show');
+   alert('Your SUKAMI order has been received successfully!');
+  }catch(err){console.error('SUKAMI order error:',err);alert('Order could not be submitted. Please try again. Details: '+(err.message||'Connection error'));}
+  finally{if(submit){submit.disabled=false;submit.textContent='SUBMIT ORDER'}updateOrderTotal();}
  },true);
  render();
 })();
