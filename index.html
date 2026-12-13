@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDBC_RRR | SUKAMI COMIC STORE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{--gold:#d6ae62;--black:#101010;--cream:#f7f5f0;--muted:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,Arial,sans-serif;background:var(--cream);color:#171717}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+nav{height:76px;background:#101010;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{color:#ddd;text-decoration:none;font-size:13px}
+.navlinks a:hover{color:var(--gold)}
+.navbtn,.goldbtn{background:var(--gold);color:#171717;border:0;padding:13px 22px;font-weight:800;letter-spacing:.5px}
+.hero{min-height:570px;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.62),rgba(0,0,0,.25)),radial-gradient(circle at 75% 45%,#68502d,#191613 55%,#080808);color:white;padding:100px 9%;display:flex;align-items:center}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:800}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(55px,9vw,105px);line-height:.98;margin:22px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#c9c9c9;max-width:480px;line-height:1.9;font-size:14px}
+.hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.outlinebtn{background:transparent;border:1px solid #aaa;color:white;padding:13px 22px;font-weight:700}
+section{padding:85px 8%}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head small{color:#a37b37;letter-spacing:4px;font-weight:800}
+.section-head h2{font-family:'Playfair Display',serif;font-size:42px;margin:12px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1050px;margin:auto}
+.cover-wrap{background:#e7e0d2;padding:40px;display:flex;justify-content:center;align-items:center;min-height:450px}
+.cover{width:260px;height:370px;background:linear-gradient(145deg,#071d35,#173d56 55%,#c18d3d);box-shadow:18px 20px 35px #0005;color:white;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:25px 15px;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;width:230px;height:230px;border:2px solid #d5ad62;border-radius:50%;top:90px;left:15px;opacity:.5}
+.cover:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #d5ad62;border-radius:50%;top:140px;left:65px}
+.cover strong{font-family:'Playfair Display',serif;font-size:43px;letter-spacing:4px;z-index:1}
+.cover small{letter-spacing:4px;color:#e7c98b;z-index:1}
+.cover .cover-bottom{font-size:12px;letter-spacing:3px;z-index:1}
+.product-info .tag{color:#a37b37;letter-spacing:3px;font-size:11px;font-weight:800}
+.product-info h2{font-family:'Playfair Display',serif;font-size:48px;margin:15px 0}
+.product-info p{color:#666;line-height:1.9;font-size:14px}
+.price{font-size:30px;font-weight:800;margin:22px 0 8px}
+.price span{font-size:13px;color:#777;text-decoration:line-through;font-weight:400;margin-left:8px}
+.delivery{color:#38794c;font-size:12px;font-weight:800;margin-bottom:25px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.feature{background:white;padding:25px 15px;text-align:center}
+.feature b{display:block;font-size:14px;margin:10px 0}
+.feature p{font-size:11px;color:#777;line-height:1.6}
+.story{background:#111;color:white;text-align:center}
+.story h2{font-family:'Playfair Display',serif;font-size:42px;margin:16px 0}
+.story p{color:#bbb;max-width:650px;margin:auto;line-height:2;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:auto}
+.step{background:white;padding:30px}
+.step span{font-size:28px;color:var(--gold);font-weight:800}
+.step h3{margin:15px 0 8px;font-size:16px}
+.step p{font-size:12px;color:#777;line-height:1.8}
+footer{background:#101010;color:#aaa;padding:35px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+footer b{color:white}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.modal.show{display:flex}
+.panel{background:white;width:100%;max-width:480px;padding:30px;max-height:92vh;overflow:auto;position:relative}
+.panel h2{font-family:'Playfair Display',serif;font-size:29px;margin-bottom:8px}
+.panel>p{font-size:12px;color:#777;margin-bottom:22px}
+.close{position:absolute;right:18px;top:15px;border:0;background:none;font-size:25px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid #ddd;background:#fafafa;outline:none}
+.field textarea{min-height:85px;resize:vertical}
+.total{background:#f5f0e5;padding:16px;margin:16px 0;display:flex;justify-content:space-between;font-weight:800}
+.full{width:100%;padding:15px;border:0;background:#111;color:white;font-weight:800}
+.admin-link{border:0;background:none;color:#aaa;font-size:11px;text-decoration:underline}
+#adminPanel{max-width:950px}
+.admin-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.smallbtn{padding:9px 12px;border:0;background:#111;color:white;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#f5f1e8;padding:15px}
+.stat small{color:#777}.stat b{display:block;font-size:22px;margin-top:6px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:650px}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+th{background:#f7f5f0}
+.status{padding:5px 8px;background:#eee;border:0;font-size:10px}
+.order-actions button{border:0;padding:6px 8px;margin:2px;background:#eee;font-size:10px}
+.notice{font-size:11px;color:#9b6b22;line-height:1.7;margin-top:12px}
+@media(max-width:700px){
+ nav{padding:0 5%;height:65px}.navlinks{gap:12px}.navlinks a{display:none}
+ .hero{padding:85px 7%;min-height:520px}
+ section{padding:65px 6%}.product{grid-template-columns:1fr;gap:35px}
+ .cover-wrap{min-height:400px}.product-info h2{font-size:40px}
+ .features,.steps{grid-template-columns:1fr}
+ .section-head h2{font-size:34px}
+ footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">BDBC<span>_RRR</span></div>
+ <div class="navlinks">
+  <a href="#home">HOME</a><a href="#collection">COLLECTION</a><a href="#about">ABOUT</a>
+  <button class="navbtn" onclick="openOrder()">ORDER NOW</button>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">THE WORLD OF ORIGINAL STORIES</div>
+  <h1>ENTER THE<br><span>SUKAMI</span><br>UNIVERSE.</h1>
+  <p>A new world. Powerful characters. An original comic experience. Discover the beginning of the SUKAMI universe.</p>
+  <div class="hero-actions">
+   <button class="goldbtn" onclick="document.getElementById('collection').scrollIntoView()">EXPLORE COMIC</button>
+   <button class="outlinebtn" onclick="openOrder()">ORDER YOUR COPY</button>
+  </div>
+ </div>
+</header>
+
+<section id="collection">
+ <div class="section-head">
+  <small>THE FIRST CHAPTER</small>
+  <h2>Featured Collection</h2>
+  <p>Discover the first official SUKAMI comic.</p>
+ </div>
+ <div class="product">
+  <div class="cover-wrap">
+   <div class="cover">
+    <small>AN ORIGINAL COMIC</small>
+    <strong>SUKAMI</strong>
+    <div class="cover-bottom">THE BEGINNING</div>
+   </div>
+  </div>
+  <div class="product-info">
+   <div class="tag">BDBC_RRR ORIGINAL COLLECTION</div>
+   <h2>SUKAMI</h2>
+   <p>Step into a mysterious universe filled with unforgettable characters and an original story. Begin your journey with the first SUKAMI comic.</p>
+   <div class="price">৳280 <span>৳350</span></div>
+   <div class="delivery">✓ FREE DELIVERY</div>
+   <button class="goldbtn" onclick="openOrder()">ORDER NOW →</button>
+   <div class="features">
+    <div class="feature"><b>ORIGINAL</b><p>Original comic story</p></div>
+    <div class="feature"><b>৳280</b><p>Simple fixed price</p></div>
+    <div class="feature"><b>FREE</b><p>Delivery charge</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="story" id="about">
+ <div class="eyebrow">OUR CREATIVE WORLD</div>
+ <h2>Stories Worth Discovering.</h2>
+ <p>BDBC_RRR brings original comic experiences to readers. SUKAMI is the beginning of a creative universe, built around characters, imagination and storytelling.</p>
+</section>
+
+<section>
+ <div class="section-head">
+  <small>YOUR ORDER IN THREE STEPS</small>
+  <h2>How To Order</h2>
+  <p>Getting your comic is simple.</p>
+ </div>
+ <div class="steps">
+  <div class="step"><span>01</span><h3>Place Your Order</h3><p>Fill out the order form with your contact and delivery details.</p></div>
+  <div class="step"><span>02</span><h3>Order Confirmation</h3><p>Your order details can be reviewed by the store administrator.</p></div>
+  <div class="step"><span>03</span><h3>Receive Your Comic</h3><p>Get your SUKAMI comic delivered to your address.</p></div>
+ </div>
+</section>
+
+<footer>
+ <div><b>BDBC_RRR</b><br>THE HOME OF SUKAMI</div>
+ <div>Original Stories. Original Imagination.</div>
+ <button class="admin-link" onclick="openAdminLogin()">ADMIN ACCESS</button>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal" id="orderModal">
+ <div class="panel">
+  <button class="close" onclick="closeModal('orderModal')">×</button>
+  <h2>Place Your Order</h2>
+  <p>Complete the details below to order SUKAMI.</p>
+  <form id="orderForm">
+   <div class="field"><label>YOUR FULL NAME</label><input id="customerName" required maxlength="80" placeholder="Enter your name"></div>
+   <div class="field"><label>MOBILE NUMBER</label><input id="customerPhone" required maxlength="20" placeholder="01XXXXXXXXX"></div>
+   <div class="field"><label>DELIVERY ADDRESS</label><textarea id="customerAddress" required maxlength="500" placeholder="House, road, area, district"></textarea></div>
+   <div class="field"><label>QUANTITY</label><input id="quantity" type="number" min="1" max="99" value="1" required></div>
+   <div class="total"><span>Total (Delivery Free)</span><span id="totalPrice">৳280</span></div>
+   <button class="full" type="submit">SUBMIT ORDER</button>
+   <p class="notice">Demo mode: this preview stores orders only in this browser. It does not yet send orders to an online server.</p>
+  </form>
+ </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="modal" id="loginModal">
+ <div class="panel">
+  <button class="close" onclick="closeModal('loginModal')">×</button>
+  <h2>Admin Login</h2><p>Authorized store administrator only.</p>
+  <div class="field"><label>ACCESS CODE</label><input id="adminCode" type="password" placeholder="Enter access code"></div>
+  <button class="full" onclick="loginAdmin()">ACCESS DASHBOARD</button>
+  <p id="loginError" class="notice"></p>
+ </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="modal" id="adminModal">
+ <div class="panel" id="adminPanel">
+  <button class="close" onclick="closeModal('adminModal')">×</button>
+  <div class="admin-top">
+   <div><h2>Admin Dashboard</h2><p>Store order management</p></div>
+   <div class="admin-actions">
+    <button class="smallbtn" onclick="exportCSV()">EXPORT CSV</button>
+    <button class="smallbtn" onclick="logoutAdmin()">LOGOUT</button>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><small>TOTAL ORDERS</small><b id="totalOrders">0</b></div>
+   <div class="stat"><small>PENDING</small><b id="pendingOrders">0</b></div>
+   <div class="stat"><small>TOTAL SALES*</small><b id="totalSales">৳0</b></div>
+  </div>
+  <div class="admin-actions" style="margin-bottom:15px">
+   <input id="orderSearch" placeholder="Search name / phone..." oninput="renderOrders()" style="padding:9px;border:1px solid #ddd;flex:1;min-width:150px">
+   <select id="statusFilter" onchange="renderOrders()" style="padding:9px;border:1px solid #ddd">
+    <option value="">All statuses</option>
+    <option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+   </select>
+   <button class="smallbtn" onclick="deleteAllOrders()">DELETE ALL</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>PHONE</th><th>QTY</th><th>TOTAL</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody id="ordersBody"></tbody>
+   </table>
+  </div>
+  <p class="notice">*Sales are calculated from orders not marked Cancelled. This is a browser-only demonstration dashboard. It is not yet a secure online admin system.</p>
+ </div>
+</div>
+
+<script>
+const PRICE = 280;
+const ADMIN_CODE = "BDBC2026";
+const STORAGE_KEY = "bdbc_rrr_orders_v1";
+
+function getOrders(){
+ try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}
+ catch(e){return []}
+}
+function saveOrders(orders){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(orders));
+}
+function openOrder(){
+ document.getElementById("orderModal").classList.add("show");
+ updateTotal();
+}
+function closeModal(id){
+ document.getElementById(id).classList.remove("show");
+}
+function updateTotal(){
+ let q=Math.max(1,Math.min(99,Number(document.getElementById("quantity").value)||1));
+ document.getElementById("quantity").value=q;
+ document.getElementById("totalPrice").textContent="৳"+(q*PRICE);
+}
+document.getElementById("quantity").addEventListener("input",updateTotal);
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ let orders=getOrders();
+ let qty=Number(document.getElementById("quantity").value);
+ if(qty<1||qty>99){alert("Please enter a quantity between 1 and 99.");return;}
+ let order={
+  id:"SK"+Date.now().toString().slice(-8),
+  name:document.getElementById("customerName").value.trim(),
+  phone:document.getElementById("customerPhone").value.trim(),
+  address:document.getElementById("customerAddress").value.trim(),
+  quantity:qty,
+  total:qty*PRICE,
+  status:"Pending",
+  date:new Date().toLocaleString()
+ };
+ if(!order.name||!order.phone||!order.address){alert("Please complete all fields.");return;}
+ orders.unshift(order);
+ saveOrders(orders);
+ this.reset();
+ updateTotal();
+ closeModal("orderModal");
+ alert("Demo order saved in this browser. Online order submission will be connected in the next setup step.");
+});
+
+function openAdminLogin(){
+ document.getElementById("loginModal").classList.add("show");
+}
+function loginAdmin(){
+ if(document.getElementById("adminCode").value===ADMIN_CODE){
+  closeModal("loginModal");
+  document.getElementById("adminCode").value="";
+  document.getElementById("adminModal").classList.add("show");
+  renderOrders();
+ }else{
+  document.getElementById("loginError").textContent="Incorrect access code.";
+ }
+}
+function logoutAdmin(){closeModal("adminModal")}
+function renderOrders(){
+ let orders=getOrders();
+ let search=(document.getElementById("orderSearch").value||"").toLowerCase();
+ let filter=document.getElementById("statusFilter").value;
+ let filtered=orders.filter(o=>
+  (o.name+" "+o.phone+" "+o.id).toLowerCase().includes(search)&&
+  (!filter||o.status===filter)
+ );
+ document.getElementById("totalOrders").textContent=orders.length;
+ document.getElementById("pendingOrders").textContent=orders.filter(o=>o.status==="Pending").length;
+ document.getElementById("totalSales").textContent="৳"+orders.filter(o=>o.status!=="Cancelled").reduce((s,o)=>s+o.total,0);
+ let body=document.getElementById("ordersBody");
+ body.innerHTML="";
+ if(!filtered.length){
+  body.innerHTML='<tr><td colspan="7">No orders found.</td></tr>';
+  return;
+ }
+ filtered.forEach(o=>{
+  let tr=document.createElement("tr");
+  function cell(value){let td=document.createElement("td");td.textContent=value;return td}
+  tr.appendChild(cell(o.id));
+  tr.appendChild(cell(o.name));
+  tr.appendChild(cell(o.phone));
+  tr.appendChild(cell(o.quantity));
+  tr.appendChild(cell("৳"+o.total));
+  let statusTd=document.createElement("td");
+  let select=document.createElement("select");
+  select.className="status";
+  ["Pending","Processing","Shipped","Delivered","Cancelled"].forEach(s=>{
+   let op=document.createElement("option");op.value=s;op.textContent=s;
+   if(o.status===s)op.selected=true;
+   select.appendChild(op);
+  });
+  select.onchange=()=>changeStatus(o.id,select.value);
+  statusTd.appendChild(select);tr.appendChild(statusTd);
+  let action=document.createElement("td");action.className="order-actions";
+  let edit=document.createElement("button");edit.textContent="EDIT";edit.onclick=()=>editOrder(o.id);
+  let del=document.createElement("button");del.textContent="DELETE";del.onclick=()=>deleteOrder(o.id);
+  action.append(edit,del);tr.appendChild(action);
+  body.appendChild(tr);
+ });
+}
+function changeStatus(id,status){
+ let orders=getOrders();let o=orders.find(x=>x.id===id);
+ if(o){o.status=status;saveOrders(orders);renderOrders();}
+}
+function editOrder(id){
+ let orders=getOrders();let o=orders.find(x=>x.id===id);if(!o)return;
+ let name=prompt("Customer name:",o.name);if(name===null)return;
+ let phone=prompt("Mobile number:",o.phone);if(phone===null)return;
+ let address=prompt("Delivery address:",o.address);if(address===null)return;
+ let qty=Number(prompt("Quantity (1–99):",o.quantity));
+ if(!Number.isInteger(qty)||qty<1||qty>99){alert("Invalid quantity.");return;}
+ o.name=name.trim();o.phone=phone.trim();o.address=address.trim();o.quantity=qty;o.total=qty*PRICE;
+ saveOrders(orders);renderOrders();
+}
+function deleteOrder(id){
+ if(!confirm("Delete this order?"))return;
+ saveOrders(getOrders().filter(o=>o.id!==id));renderOrders();
+}
+function deleteAllOrders(){
+ if(prompt('Type DELETE to permanently delete all browser-stored orders:')!=="DELETE")return;
+ saveOrders([]);renderOrders();
+}
+function exportCSV(){
+ let orders=getOrders();
+ if(!orders.length){alert("No orders to export.");return;}
+ let headers=["ID","Date","Name","Phone","Address","Quantity","Total","Status"];
+ let rows=orders.map(o=>[o.id,o.date,o.name,o.phone,o.address,o.quantity,o.total,o.status]);
+ let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");a.href=url;a.download="BDBC_RRR_Orders.csv";a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
