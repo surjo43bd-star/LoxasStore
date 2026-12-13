@@ -448,7 +448,8 @@ function exportCSV(){
   if(!p)return;
   const q=Math.max(1,Math.min(99,Number(document.getElementById('quantity').value)||1));
   const s=settings(),fee=s.freeDelivery===false?Number(s.deliveryCharge||0):0;
-  const order={customer_name:document.getElementById('customerName').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('customerAddress').value.trim(),comic_id:p.id,comic_title:p.title,quantity:q,unit_price:Number(p.price)||0,delivery_fee:fee,total:(Number(p.price)||0)*q+fee,status:'Pending'};
+  const orderCode='SK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const order={order_code:orderCode,customer_name:document.getElementById('customerName').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('customerAddress').value.trim(),comic_id:p.id,comic_title:p.title,quantity:q,unit_price:Number(p.price)||0,delivery_fee:fee,total:(Number(p.price)||0)*q+fee,status:'Pending'};
   if(!order.customer_name||!order.phone||!order.address){alert('Please complete all fields.');return}
   const submit=e.target.querySelector('button[type="submit"]');
   if(submit){submit.disabled=true;submit.textContent='SUBMITTING...'}
