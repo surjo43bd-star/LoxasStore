@@ -20,7 +20,7 @@ nav{height:76px;background:#101010;color:white;display:flex;align-items:center;j
 .navlinks a{color:#ddd;text-decoration:none;font-size:13px}
 .navlinks a:hover{color:var(--gold)}
 .navbtn,.goldbtn{background:var(--gold);color:#171717;border:0;padding:13px 22px;font-weight:800;letter-spacing:.5px}
-.hero{min-height:570px;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.62),rgba(0,0,0,.25)),radial-gradient(circle at 75% 45%,#68502d,#191613 55%,#080808);color:white;padding:100px 9%;display:flex;align-items:center}
+.hero{min-height:650px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.42) 58%,rgba(0,0,0,.12)),url('sukami-cover.svg') center 38%/cover no-repeat,#080808;color:white;padding:100px 9%;display:flex;align-items:center}
 .hero-content{max-width:650px}
 .eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:800}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(55px,9vw,105px);line-height:.98;margin:22px 0}
@@ -90,7 +90,7 @@ th{background:#f7f5f0}
 .notice{font-size:11px;color:#9b6b22;line-height:1.7;margin-top:12px}
 @media(max-width:700px){
  nav{padding:0 5%;height:65px}.navlinks{gap:12px}.navlinks a{display:none}
- .hero{padding:85px 7%;min-height:520px}
+ .hero{padding:85px 7%;min-height:520px;background-position:58% center}
  section{padding:65px 6%}.product{grid-template-columns:1fr;gap:35px}
  .cover-wrap{min-height:400px}.product-info h2{font-size:40px}
  .features,.steps{grid-template-columns:1fr}
@@ -399,7 +399,7 @@ function exportCSV(){
 /* SUKAMI dynamic catalog — preserves the original premium featured layout */
 (()=>{
  const CK='sukami_catalog_v1',SK='sukami_store_settings_v1',OK='bdbc_rrr_orders_v1';
- const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'',available:true}];
+ const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'sukami-cover.svg',available:true}];
  const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}};
  const catalog=()=>{const a=read(CK,null);const list=Array.isArray(a)?a:seed;return list.map(p=>p.id==='sukami-1'&&(!Number(p.oldPrice)||Number(p.oldPrice)<=Number(p.price))?{...p,oldPrice:350}:p)};
  const settings=()=>read(SK,{freeDelivery:true,deliveryCharge:0});
@@ -415,8 +415,8 @@ function exportCSV(){
    const card=document.createElement('article');card.className='sukami-product-card';
    const wrap=document.createElement('div');wrap.className='sukami-cover-wrap';
    const cover=document.createElement('div');cover.className='sukami-cover';
-   if(p.cover){
-    const im=document.createElement('img');im.src=p.cover;im.alt=p.title+' comic cover';
+   if(p.cover||p.id==='sukami-1'){
+    const im=document.createElement('img');im.src=p.cover||'sukami-cover.svg';im.alt=p.title+' comic cover';
     im.onerror=()=>{cover.innerHTML='';cover.textContent=p.title};
     cover.appendChild(im);
    }else{cover.textContent=p.title}
