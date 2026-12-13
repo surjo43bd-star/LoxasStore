@@ -20,7 +20,7 @@ nav{height:76px;background:#101010;color:white;display:flex;align-items:center;j
 .navlinks a{color:#ddd;text-decoration:none;font-size:13px}
 .navlinks a:hover{color:var(--gold)}
 .navbtn,.goldbtn{background:var(--gold);color:#171717;border:0;padding:13px 22px;font-weight:800;letter-spacing:.5px}
-.hero{min-height:650px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.42) 58%,rgba(0,0,0,.12)),url('sukami-cover.svg') center 38%/cover no-repeat,#080808;color:white;padding:100px 9%;display:flex;align-items:center}
+.hero{min-height:650px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.42) 58%,rgba(0,0,0,.12)),url('sukami-cover.webp') center 38%/cover no-repeat,#080808;color:white;padding:100px 9%;display:flex;align-items:center}
 .hero-content{max-width:650px}
 .eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;font-weight:800}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(55px,9vw,105px);line-height:.98;margin:22px 0}
@@ -399,7 +399,7 @@ function exportCSV(){
 /* SUKAMI dynamic catalog — preserves the original premium featured layout */
 (()=>{
  const CK='sukami_catalog_v1',SK='sukami_store_settings_v1',OK='bdbc_rrr_orders_v1';
- const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'sukami-cover.svg',available:true}];
+ const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'sukami-cover.webp',available:true}];
  const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}};
  const catalog=()=>{const a=read(CK,null);const list=Array.isArray(a)?a:seed;return list.map(p=>p.id==='sukami-1'&&(!Number(p.oldPrice)||Number(p.oldPrice)<=Number(p.price))?{...p,oldPrice:350}:p)};
  const settings=()=>read(SK,{freeDelivery:true,deliveryCharge:0});
@@ -416,7 +416,7 @@ function exportCSV(){
    const wrap=document.createElement('div');wrap.className='sukami-cover-wrap';
    const cover=document.createElement('div');cover.className='sukami-cover';
    if(p.cover||p.id==='sukami-1'){
-    const im=document.createElement('img');im.src=p.cover||'sukami-cover.svg';im.alt=p.title+' comic cover';
+    const im=document.createElement('img');im.src=p.cover||'sukami-cover.webp';im.alt=p.title+' comic cover';
     im.onerror=()=>{cover.innerHTML='';cover.textContent=p.title};
     cover.appendChild(im);
    }else{cover.textContent=p.title}
