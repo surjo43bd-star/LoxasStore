@@ -190,7 +190,7 @@ th{background:#f7f5f0}
    <div class="field"><label>QUANTITY</label><input id="quantity" type="number" min="1" max="99" value="1" required></div>
    <div class="total"><span>Total (Delivery Free)</span><span id="totalPrice">৳280</span></div>
    <button class="full" type="submit">SUBMIT ORDER</button>
-   <p class="notice">Demo mode: this preview stores orders only in this browser. It does not yet send orders to an online server.</p>
+   <p class="notice">Your order will be submitted securely to the SUKAMI order system.</p>
   </form>
  </div>
 </div>
@@ -266,29 +266,7 @@ function updateTotal(){
 }
 document.getElementById("quantity").addEventListener("input",updateTotal);
 
-document.getElementById("orderForm").addEventListener("submit",function(e){
- e.preventDefault();
- let orders=getOrders();
- let qty=Number(document.getElementById("quantity").value);
- if(qty<1||qty>99){alert("Please enter a quantity between 1 and 99.");return;}
- let order={
-  id:"SK"+Date.now().toString().slice(-8),
-  name:document.getElementById("customerName").value.trim(),
-  phone:document.getElementById("customerPhone").value.trim(),
-  address:document.getElementById("customerAddress").value.trim(),
-  quantity:qty,
-  total:qty*PRICE,
-  status:"Pending",
-  date:new Date().toLocaleString()
- };
- if(!order.name||!order.phone||!order.address){alert("Please complete all fields.");return;}
- orders.unshift(order);
- saveOrders(orders);
- this.reset();
- updateTotal();
- closeModal("orderModal");
- alert("Demo order saved in this browser. Online order submission will be connected in the next setup step.");
-});
+/* Online order submission is handled by the Supabase capture-phase handler below. */
 
 function openAdminLogin(){
  document.getElementById("loginModal").classList.add("show");
@@ -475,8 +453,12 @@ function exportCSV(){
   const submit=e.target.querySelector('button[type="submit"]');
   if(submit){submit.disabled=true;submit.textContent='SUBMITTING...'}
   try{
-   const {error}=await db.from('sukami_orders').insert(order);
-   if(error)throw error;
+   let result=await db.from('sukami_orders').insert(order);
+   if(result.error && /comic_title.*schema cache|schema cache.*comic_title/i.test(result.error.message||'')){
+    const fallback={...order};delete fallback.comic_title;
+    result=await db.from('sukami_orders').insert(fallback);
+   }
+   if(result.error)throw result.error;
    e.target.reset();document.getElementById('orderModal').classList.remove('show');
    alert('Your SUKAMI order has been received successfully!');
   }catch(err){console.error('SUKAMI order error:',err);alert('Order could not be submitted. Please try again. Details: '+(err.message||'Connection error'));}
