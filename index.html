@@ -379,5 +379,26 @@ function exportCSV(){
  URL.revokeObjectURL(url);
 }
 </script>
+
+<script>
+/* SUKAMI dynamic catalog: browser-local demo */
+(()=>{
+const CK='sukami_catalog_v1',SK='sukami_store_settings_v1',OK='bdbc_rrr_orders_v1';
+const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'',available:true}];
+const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}};
+const catalog=()=>{const a=read(CK,null);return Array.isArray(a)&&a.length?a:seed};
+const settings=()=>read(SK,{freeDelivery:true,deliveryCharge:0});
+const cash=n=>'৳'+Number(n||0).toLocaleString('en-IN');
+const section=document.querySelector('#collection .product');
+if(section){const grid=document.createElement('div');grid.id='sukamiDynamicProducts';grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:1100px;margin:30px auto';section.replaceWith(grid)}
+function render(){const root=document.getElementById('sukamiDynamicProducts');if(!root)return;root.innerHTML='';catalog().forEach(p=>{const card=document.createElement('article');card.style.cssText='background:white;padding:18px;box-shadow:0 12px 35px #0001';const cover=document.createElement('div');cover.style.cssText='height:310px;background:#152b43;display:flex;align-items:center;justify-content:center;overflow:hidden;color:white;font: bold 30px Georgia';if(p.cover){const im=document.createElement('img');im.src=p.cover;im.style.cssText='width:100%;height:100%;object-fit:cover';cover.appendChild(im)}else cover.textContent=p.title;const h=document.createElement('h2');h.textContent=p.title;const d=document.createElement('p');d.textContent=p.description||'';const price=document.createElement('h3');price.textContent=cash(p.price)+(p.oldPrice?'  ·  '+cash(p.oldPrice):'');const delivery=document.createElement('p');delivery.style.color='#39784b';delivery.textContent=settings().freeDelivery!==false?'✓ FREE DELIVERY':'Delivery: '+cash(settings().deliveryCharge);const b=document.createElement('button');b.className='goldbtn';b.textContent=p.available===false?'SOLD OUT':'ORDER NOW';b.disabled=p.available===false;b.onclick=()=>openFor(p.id);card.append(cover,h,d,price,delivery,b);root.appendChild(card)})}
+function openFor(id){const p=catalog().find(x=>x.id===id);if(!p)return;const modal=document.getElementById('orderModal');modal.dataset.comic=id;const panel=modal.querySelector('.panel');let chosen=panel.querySelector('#dynamicComicName');if(!chosen){chosen=document.createElement('p');chosen.id='dynamicComicName';chosen.style.cssText='font-weight:bold;color:#986d2d';panel.querySelector('h2').after(chosen)}chosen.textContent='Order: '+p.title;document.getElementById('quantity').value=1;update();modal.classList.add('show')}
+function update(){const id=document.getElementById('orderModal').dataset.comic,p=catalog().find(x=>x.id===id);if(!p)return;const q=Math.max(1,Number(document.getElementById('quantity').value)||1),s=settings(),fee=s.freeDelivery===false?Number(s.deliveryCharge||0):0;document.getElementById('totalPrice').textContent=cash(p.price*q+fee);const label=document.querySelector('#orderModal .total span:first-child');if(label)label.textContent=fee?'Comic + delivery':'Total · free delivery'}
+document.getElementById('quantity')?.addEventListener('input',update);
+const form=document.getElementById('orderForm');
+if(form)form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();const p=catalog().find(x=>x.id===document.getElementById('orderModal').dataset.comic);if(!p)return;const q=Math.max(1,Number(document.getElementById('quantity').value)||1),s=settings(),fee=s.freeDelivery===false?Number(s.deliveryCharge||0):0;const o={id:'SK'+Date.now().toString().slice(-8),name:document.getElementById('customerName').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('customerAddress').value.trim(),comicId:p.id,comicTitle:p.title,quantity:q,unitPrice:p.price,delivery:fee,total:p.price*q+fee,status:'Pending',date:new Date().toLocaleString()};const a=read(OK,[]);a.unshift(o);localStorage.setItem(OK,JSON.stringify(a));form.reset();document.getElementById('orderModal').classList.remove('show');alert('Order saved in this browser only.')},true);
+window.openFor=openFor;render();
+})();
+</script>
 </body>
 </html>
