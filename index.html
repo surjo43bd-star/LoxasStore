@@ -401,7 +401,7 @@ function exportCSV(){
  const CK='sukami_catalog_v1',SK='sukami_store_settings_v1',OK='bdbc_rrr_orders_v1';
  const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SUKAMI universe.',price:280,oldPrice:350,cover:'',available:true}];
  const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}};
- const catalog=()=>{const a=read(CK,null);return Array.isArray(a)?a:seed};
+ const catalog=()=>{const a=read(CK,null);const list=Array.isArray(a)?a:seed;return list.map(p=>p.id==='sukami-1'&&(!Number(p.oldPrice)||Number(p.oldPrice)<=Number(p.price))?{...p,oldPrice:350}:p)};
  const settings=()=>read(SK,{freeDelivery:true,deliveryCharge:0});
  const cash=n=>'৳'+Number(n||0).toLocaleString('en-IN');
  const oldCollection=document.querySelector('#collection .product');
