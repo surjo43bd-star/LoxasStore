@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUKAMI Admin Control</title><style>
 *{box-sizing:border-box}body{margin:0;background:#090d15;color:#f5f6fa;font:14px Arial}.wrap{max-width:1050px;margin:auto;padding:22px}.box{background:#151d2b;border:1px solid #2b3548;border-radius:14px;padding:20px;margin:16px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}button{background:#e74758;color:white;border:0;border-radius:8px;padding:11px 14px;cursor:pointer;font-weight:bold}.alt{background:#344258}input,textarea,select{background:#0b1220;color:white;border:1px solid #354158;border-radius:7px;padding:11px;width:100%;margin:6px 0 12px}label{color:#aebbd0;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hide{display:none!important}table{width:100%;border-collapse:collapse;min-width:650px}td,th{padding:12px;border-bottom:1px solid #303b4f;text-align:left}.scroll{overflow:auto}.thumb{width:45px;height:58px;object-fit:cover}.muted{color:#9eabc0;font-size:12px;line-height:1.6}.danger{background:#812b38}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:12px}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><main class="wrap"><header class="row"><div><h1>SUKAMI <span style="color:#e74758">ADMIN</span></h1><p class="muted">Comic Store Control Panel</p></div><button class="alt" onclick="location.href='./'">VIEW STORE</button></header>
-<section id="login" class="box" style="max-width:400px;margin:8vh auto"><h2>Admin Login</h2><input id="email" type="email" placeholder="Admin email"><input id="code" type="password" placeholder="Admin password"><button onclick="login()">LOGIN</button><p id="error" class="muted"></p></section>
+<section id="login" class="box" style="max-width:400px;margin:8vh auto"><h2>Admin Login</h2><input id="email" type="email" placeholder="Admin email"><input id="code" type="password" placeholder="Admin password"><button id="loginButton" type="button">LOGIN</button><p id="error" class="muted"></p></section>
 <div id="app" class="hide"><section class="box"><div class="row"><h2>Comic Management</h2><button onclick="newComic()">+ ADD COMIC</button></div><p class="muted">SUKAMI 1, 2, 3, 4, 5… Add comics, change covers, edit prices and mark items sold out.</p><div class="scroll"><table><thead><tr><th>Cover</th><th>Comic</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <section id="editor" class="box hide"><h2 id="formTitle">Add Comic</h2><div class="grid"><div><label>Comic title</label><input id="title" placeholder="SUKAMI 2"></div><div><label>Price (BDT)</label><input id="price" type="number" min="0"></div><div><label>Old price (optional)</label><input id="old" type="number" min="0"></div><div><label>Cover image URL (optional)</label><input id="url" placeholder="https://..."></div><div><label>Upload cover image</label><input id="file" type="file" accept="image/*"></div><div><label>Description</label><textarea id="desc"></textarea></div></div><label><input id="available" type="checkbox" checked style="width:auto"> Available for order</label><p><button onclick="saveComic()">SAVE COMIC</button> <button class="alt" onclick="editor.classList.add('hide')">CANCEL</button></p><p id="msg" class="muted"></p></section>
 <section class="box"><h2>Delivery Settings</h2><label><input id="free" type="checkbox" checked style="width:auto" onchange="fee.disabled=this.checked"> Free delivery ON</label><label>Delivery charge when free delivery is OFF (BDT)</label><input id="fee" type="number" min="0" value="0"><button onclick="saveSettings()">SAVE DELIVERY SETTINGS</button></section>
@@ -16,13 +16,21 @@ const seed=[{id:'sukami-1',title:'SUKAMI 1',description:'The beginning of the SU
 const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}};
 const catalog=()=>{const a=read(CK,null);return Array.isArray(a)?a:seed.slice()};
 async function login(){
- error.textContent='Signing in...';
+ const errorEl=document.getElementById('error');
+ const button=document.getElementById('loginButton');
+ button.disabled=true; button.textContent='PLEASE WAIT...';
+ errorEl.textContent='Signing in...';
+ try {
+ if(!window.supabase){throw new Error('Supabase library did not load. Refresh the page and try again.');}
  const {data,error:authError}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('code').value});
- if(authError){error.textContent='Login failed: '+authError.message;return}
+ if(authError){errorEl.textContent='Login failed: '+authError.message;return}
  const {data:admin,error:adminError}=await db.from('sukami_admins').select('user_id').eq('user_id',data.user.id).maybeSingle();
- if(adminError||!admin){await db.auth.signOut();error.textContent='This account is not authorized as SUKAMI admin.';return}
- error.textContent='';show();
+ if(adminError||!admin){await db.auth.signOut();errorEl.textContent='Admin verification failed: '+(adminError?.message||'This account is not authorized.');return}
+ errorEl.textContent='';show();
+ } catch(e) { errorEl.textContent='Login error: '+(e?.message||e); }
+ finally { button.disabled=false; button.textContent='LOGIN'; }
 }
+document.getElementById('loginButton').addEventListener('click', login);
 function show(){loginBox();render();loadSettings();renderOrders()}
 function loginBox(){document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide')}
 function render(){rows.innerHTML='';catalog().forEach(p=>{const tr=document.createElement('tr'),im=document.createElement('img');im.className='thumb';if(p.cover)im.src=p.cover;const c=document.createElement('td');c.appendChild(im);const name=document.createElement('td');name.textContent=p.title;const priceCell=document.createElement('td');priceCell.textContent='৳'+p.price;const status=document.createElement('td');status.textContent=p.available===false?'Sold out':'Available';const act=document.createElement('td');const e=document.createElement('button');e.textContent='EDIT';e.className='alt';e.onclick=()=>edit(p.id);const d=document.createElement('button');d.textContent='DELETE';d.className='danger';d.onclick=()=>del(p.id);act.append(e,d);tr.append(c,name,priceCell,status,act);rows.appendChild(tr)})}
