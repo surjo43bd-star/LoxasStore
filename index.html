@@ -187,7 +187,7 @@ th{background:#f7f5f0}
    <div class="field"><label>YOUR FULL NAME</label><input id="customerName" required maxlength="80" placeholder="Enter your name"></div>
    <div class="field"><label>MOBILE NUMBER</label><input id="customerPhone" required maxlength="20" placeholder="01XXXXXXXXX"></div>
    <div class="field"><label>DELIVERY ADDRESS</label><textarea id="customerAddress" required maxlength="500" placeholder="House, road, area, district"></textarea></div>
-   <div class="field"><label>QUANTITY</label><input id="quantity" type="number" min="1" max="10" value="1" required></div>
+   <div class="field"><label>QUANTITY</label><input id="quantity" type="number" min="1" value="1" required></div>
    <div class="total"><span>Total (Delivery Free)</span><span id="totalPrice">৳280</span></div>
    <button class="full" type="submit">SUBMIT ORDER</button>
    <p class="notice">Your order will be submitted securely to the SUKAMI order system.</p>
@@ -260,7 +260,7 @@ function closeModal(id){
  document.getElementById(id).classList.remove("show");
 }
 function updateTotal(){
- let q=Math.max(1,Math.min(10,Number(document.getElementById("quantity").value)||1));
+ let q=Math.max(1,Math.max(1,Math.floor(Number(document.getElementById("quantity").value)||1)));
  document.getElementById("quantity").value=q;
  document.getElementById("totalPrice").textContent="৳"+(q*PRICE);
 }
@@ -333,8 +333,8 @@ function editOrder(id){
  let name=prompt("Customer name:",o.name);if(name===null)return;
  let phone=prompt("Mobile number:",o.phone);if(phone===null)return;
  let address=prompt("Delivery address:",o.address);if(address===null)return;
- let qty=Number(prompt("Quantity (1–10):",o.quantity));
- if(!Number.isInteger(qty)||qty<1||qty>10){alert("Invalid quantity.");return;}
+ let qty=Number(prompt("Quantity (1 or more):",o.quantity));
+ if(!Number.isInteger(qty)||qty<1||qty<1){alert("Invalid quantity.");return;}
  o.name=name.trim();o.phone=phone.trim();o.address=address.trim();o.quantity=qty;o.total=qty*PRICE;
  saveOrders(orders);renderOrders();
 }
@@ -427,7 +427,7 @@ function exportCSV(){
  }
  function updateOrderTotal(){
   const id=document.getElementById('orderModal').dataset.comic,p=catalog().find(x=>x.id===id);if(!p)return;
-  const q=Math.max(1,Math.min(10,Number(document.getElementById('quantity').value)||1));
+  const q=Math.max(1,Math.max(1,Math.floor(Number(document.getElementById('quantity').value)||1)));
   const s=settings(),fee=s.freeDelivery===false?Number(s.deliveryCharge||0):0;
   document.getElementById('totalPrice').textContent=cash(p.price*q+fee);
   const label=document.querySelector('#orderModal .total span:first-child');
@@ -446,7 +446,7 @@ function exportCSV(){
   e.preventDefault();e.stopImmediatePropagation();
   const p=catalog().find(x=>x.id===document.getElementById('orderModal').dataset.comic);
   if(!p)return;
-  const q=Math.max(1,Math.min(10,Number(document.getElementById('quantity').value)||1));
+  const q=Math.max(1,Math.max(1,Math.floor(Number(document.getElementById('quantity').value)||1)));
   const s=settings(),fee=s.freeDelivery===false?Number(s.deliveryCharge||0):0;
   const orderCode='SK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
   const order={order_code:orderCode,customer_name:document.getElementById('customerName').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('customerAddress').value.trim(),comic_id:p.id,comic_title:p.title,quantity:q,unit_price:Number(p.price)||0,delivery_fee:fee,total:(Number(p.price)||0)*q+fee,status:'Pending'};
