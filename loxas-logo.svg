@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><circle cx="128" cy="128" r="116" fill="#55C9F2"/><path d="M128 12 A116 116 0 0 1 228 186 L128 128Z" fill="#EF3E43"/><path d="M27 186 A116 116 0 0 0 228 186 L128 128Z" fill="#FFD43B"/><circle cx="128" cy="128" r="116" fill="none" stroke="white" stroke-width="5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ffaff"/><stop offset=".25" stop-color="#00b9ff"/><stop offset=".58" stop-color="#0755e9"/><stop offset="1" stop-color="#001c9e"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb1a2"/><stop offset=".22" stop-color="#ff3025"/><stop offset=".62" stop-color="#ed0000"/><stop offset="1" stop-color="#8d0000"/></linearGradient>
+ <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffca0"/><stop offset=".28" stop-color="#ffed00"/><stop offset=".65" stop-color="#ffae00"/><stop offset="1" stop-color="#f36b00"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#00104d" stop-opacity=".28"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<circle cx="256" cy="256" r="238" fill="#00123a" opacity=".18" filter="url(#shadow)"/>
+<!-- three interlocking glossy spiral blades -->
+<path d="M256 22 C390 18 481 106 494 220 C468 163 421 130 359 119 C284 106 211 139 170 201 C133 258 145 325 194 363 C120 339 65 281 61 207 C55 110 139 28 256 22Z" fill="url(#blue)" stroke="#45eaff" stroke-width="5"/>
+<path d="M83 115 C145 48 255 35 348 73 C421 103 475 162 491 233 C450 183 396 162 339 166 C270 170 218 212 205 268 C191 329 228 382 285 400 C204 389 130 345 95 278 C63 218 63 159 83 115Z" fill="url(#blue)" opacity=".94"/>
+<path d="M492 226 C516 344 451 452 345 486 C276 508 196 486 145 436 C207 460 272 447 318 407 C370 362 380 294 348 242 C319 195 263 177 214 193 C271 145 343 128 410 155 C450 171 480 196 492 226Z" fill="url(#red)" stroke="#ff7865" stroke-width="5"/>
+<path d="M430 179 C482 231 494 317 459 386 C424 456 355 493 285 485 C354 459 390 408 392 348 C394 281 352 226 291 211 C244 199 202 216 170 251 C191 185 245 142 311 137 C357 134 400 150 430 179Z" fill="url(#red)" opacity=".94"/>
+<path d="M143 435 C49 374 17 269 52 171 C77 102 137 52 208 35 C151 73 125 132 132 194 C139 264 190 309 250 313 C305 317 350 284 369 235 C374 315 339 389 277 431 C235 459 181 459 143 435Z" fill="url(#yellow)" stroke="#fff16b" stroke-width="5"/>
+<path d="M64 244 C54 167 91 92 156 55 C102 111 98 178 130 234 C165 295 227 322 285 302 C331 286 359 250 369 207 C389 279 363 354 304 397 C252 435 181 430 126 393 C90 369 70 312 64 244Z" fill="url(#yellow)" opacity=".96"/>
+<!-- glossy highlights -->
+<path d="M105 122 C161 50 273 22 369 62" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+<path d="M363 466 C442 422 482 347 469 270" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+<path d="M83 300 C101 386 176 441 259 440" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="7" stroke-linecap="round"/>
+<path d="M105 122 C161 50 273 22 369 62" fill="none" stroke="url(#shine)" stroke-width="18" opacity=".5"/>
+</svg>
