@@ -34,6 +34,30 @@ th{background:#173858;color:#eaf2ff}td{border-bottom:1px solid #294969;color:#e2
 .business-tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.8px}
 .tag-comic{background:#123e60;color:#8ed5ff}.tag-web{background:#47275d;color:#e0b5ff}
 @media(max-width:700px){.price-grid{grid-template-columns:1fr}}
+
+/* Layout clarity: preserve existing navy, blue, purple and gold palette */
+#dashboard>.box{margin:22px 0;padding:24px}
+#dashboard>.box:first-child{margin-top:18px}
+#dashboard>.box>.row{margin-bottom:12px}
+.summary-block{margin-top:24px;padding:20px}
+.summary-block+.summary-block{margin-top:18px}
+.summary-block .stats{gap:14px}
+.summary-block .stat{min-height:105px}
+#packagePricing{margin-top:26px;padding:24px}
+#packagePricing .price-grid{margin-top:18px;gap:14px}
+#comicCollection,#deliverySettings,#comicOrders,#websiteServiceOrders{margin-top:24px}
+#comicEditor{margin:16px 0 24px}
+#comicOrders,#websiteServiceOrders{padding-top:24px}
+#comicOrders .scroll,#websiteServiceOrders .scroll{margin-top:14px}
+#comicOrders .field,#websiteServiceOrders .field{margin-top:16px}
+#deliverySettings .field{max-width:420px;margin-top:18px}
+#comicCollection .scroll{margin-top:14px}
+@media(max-width:700px){
+ #dashboard>.box{padding:16px;margin:14px 0}
+ .summary-block{padding:15px;margin-top:16px}
+ .summary-block .stat{min-height:88px}
+ #packagePricing .price-grid{margin-top:12px}
+}
 </style></head><body><main class="wrap"><header class="head"><div><h1>LOXAS STORE <span>· ADMIN DASHBOARD</span></h1><p class="muted">Store control centre · Secure online management</p></div><a class="btn soft" href="./">VIEW STORE ↗</a></header>
 <section id="loginBox" class="box login"><h2>Admin Login</h2><p class="muted">Sign in with the administrator account assigned to this store.</p><div class="field"><label>ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div><div class="field"><label for="password">PASSWORD</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Your password"><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><button class="btn gold" id="loginBtn">SIGN IN</button><p class="muted" id="loginMsg"></p></section>
 <div id="dashboard" class="hide"><section class="box"><div class="row"><div><h2>Store Overview</h2><p class="muted">Live control centre for LOXAS STORE.</p></div><div><button class="btn soft" id="refresh">REFRESH</button> <button class="btn" id="logout">LOG OUT</button></div></div><section class="total-panel"><div class="total-label">TOTAL</div><div class="total-amount" id="grandTotal">৳0</div><div class="total-breakdown" id="totalBreakdown">Comic Store: ৳0 · Website Making: ৳0</div></section><div class="summary-block"><h3>COMIC STORE SUMMARY</h3><div class="stats"><div class="stat"><small>TOTAL COMIC ORDERS</small><b id="orderCount">0</b></div><div class="stat"><small>PENDING COMIC ORDERS</small><b id="pendingCount">0</b></div><div class="stat"><small>COMIC ORDER VALUE</small><b id="sales">৳0</b></div></div></div><div class="summary-block"><h3>WEBSITE MAKING SUMMARY</h3><div class="stats"><div class="stat"><small>WEBSITE REQUESTS</small><b id="serviceCount">0</b></div><div class="stat"><small>PENDING WEBSITE REQUESTS</small><b id="servicePending">0</b></div><div class="stat"><small>WEBSITE PACKAGE VALUE*</small><b id="serviceValue">৳0</b></div></div><p class="muted">*Website package value is an estimate, not confirmed or received income.</p></div><p class="muted">Comic order value excludes cancelled orders. Comic and website figures are kept separate.</p></section>
