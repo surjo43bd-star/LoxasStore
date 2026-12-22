@@ -28,15 +28,57 @@
 .service-cta{display:inline-block;margin-top:14px;background:#d5ad68;color:#111;padding:14px 19px;font-size:11px;font-weight:900;letter-spacing:.8px}
 .hero-service:hover .service-cta{background:#f0cc83;transform:translateY(-2px)}
 @media(max-width:760px){.hero{padding:18px 4%;min-height:0}.hero-grid{grid-template-columns:1fr;min-height:0}.hero-comic{min-height:510px;padding:40px 24px}.hero-service{min-height:500px;padding:28px 24px}.service-art{height:245px}.screen{width:76%;height:185px}.screen-title{font-size:27px}.service-copy h2{font-size:42px}}
+
+/* Founder story — bilingual editorial section */
+.founder-story{background:#0c1420;color:#f8f5ee;padding:92px 8%;position:relative;overflow:hidden}
+.founder-story:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #d5ad6822;border-radius:50%;right:-190px;top:-240px;box-shadow:0 0 0 45px #d5ad6808,0 0 0 90px #d5ad6805}
+.founder-inner{max-width:1200px;margin:auto;position:relative;z-index:1}
+.founder-kicker{font-size:10px;letter-spacing:3px;color:#d5ad68;font-weight:800;margin-bottom:34px}
+.founder-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:75px;align-items:center}
+.founder-intro{border-right:1px solid #ffffff20;padding:15px 45px 15px 0}
+.founder-monogram{width:180px;height:180px;border:1px solid #b99050;display:flex;align-items:center;justify-content:center;position:relative;font:700 65px 'Playfair Display',serif;color:#e4bd77;background:linear-gradient(145deg,#172b43,#0d1725);box-shadow:18px 18px 0 #d5ad6814;margin-bottom:30px}
+.founder-monogram span{position:absolute;right:-14px;bottom:-13px;background:#d5ad68;color:#111;padding:9px 13px;font:800 13px 'DM Sans',sans-serif}
+.founder-label{font-size:9px;letter-spacing:2px;color:#d5ad68;font-weight:800}
+.founder-intro h2{font:700 clamp(38px,5vw,58px)/1.05 'Playfair Display',serif;margin:14px 0}
+.founder-intro h2 em,.founder-copy h3 em{font-style:normal;color:#d5ad68}
+.founder-school{font-size:13px;line-height:1.9;color:#c5ccd5}
+.founder-rule{height:1px;background:#ffffff25;margin:26px 0;width:75%}
+.founder-quote{font:italic 17px/1.8 'Playfair Display',serif;color:#e2c58f}
+.founder-copy .eyebrow{font-size:10px;letter-spacing:3px}
+.founder-copy h3{font:700 clamp(34px,4vw,48px)/1.12 'Playfair Display',serif;margin:15px 0 24px}
+.founder-copy>p{font-size:13px;line-height:2;color:#c4cbd4;margin:0 0 15px}
+.founder-copy strong{color:#fff}
+.founder-subhead{font-size:10px;letter-spacing:2px;color:#d5ad68;font-weight:800;margin:28px 0 12px}
+.founder-values{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}
+.founder-values span{border:1px solid #ffffff28;padding:10px 12px;font-size:9px;letter-spacing:1.2px;color:#e5c17e;font-weight:800}
+.founder-values small{display:block;color:#c4cbd4;font-size:10px;letter-spacing:0;margin-top:5px}
+.founder-signoff{border-top:1px solid #ffffff25;padding-top:20px;font-size:10px;letter-spacing:1.2px;color:#e3bd77;font-weight:800;line-height:2}
+.founder-signoff span{letter-spacing:0;color:#c4cbd4;font-weight:500}
+@media(max-width:760px){.founder-story{padding:65px 7%}.founder-grid{grid-template-columns:1fr;gap:38px}.founder-intro{border-right:0;border-bottom:1px solid #ffffff20;padding:0 0 35px}.founder-monogram{width:145px;height:145px;font-size:54px}.founder-copy h3{font-size:37px}}
+
 </style></head><body>
 <nav class="top"><a class="brand" href="#home"><img src="loxas-logo.svg" alt="LOXAS"><span>LOXAS STORE</span></a><div class="links"><a href="#home">HOME</a><a href="#collection">SUKAMI COMICS</a><a href="services.html">WEBSITE MAKING</a><a href="#loXasServices">WHAT WE DO</a><a href="services.html#services">WEBSITE PACKAGES</a><a href="#about">OUR STORY</a><a href="tel:+8801874368933">SUPPORT</a><button class="btn" id="navOrder">ORDER NOW</button></div></nav>
 <header class="hero" id="home"><div class="hero-grid">
 <section class="hero-comic"><div class="hero-copy"><div class="eyebrow">THE WORLD OF ORIGINAL STORIES</div><h1>ENTER THE<br><em>SUKAMI</em><br>UNIVERSE.</h1><p>A new world. Powerful characters. An original comic experience. Discover the beginning of the SUKAMI universe.</p><div class="actions"><button class="btn" onclick="document.querySelector('#collection').scrollIntoView()">EXPLORE COMICS</button><button class="ghost" id="heroOrder">ORDER YOUR COPY</button></div></div></section>
 <a class="hero-service" href="services.html"><div class="service-art"><div class="screen"><div class="screen-bar">LOXAS DIGITAL STUDIO</div><div class="screen-title">YOUR<br>DREAM<br>WEBSITE</div><div class="screen-button">LET'S BUILD IT</div></div><div class="device-base"></div><div class="spark spark-one"></div><div class="spark spark-two"></div></div><div class="service-copy"><div class="eyebrow">LOXAS WEBSITE MAKING</div><h2>Making Your<br><em>Dream Website</em></h2><p>Personal · Business · Premium · E-commerce</p><span class="service-cta">EXPLORE WEBSITE PACKAGES →</span></div></a>
 </div></header>
+<section class="founder-story" id="about">
+<div class="founder-inner">
+<div class="founder-kicker">THE STORY BEHIND LOXAS · LOXAS-এর পেছনের গল্প</div>
+<div class="founder-grid">
+<div class="founder-intro"><div class="founder-monogram" aria-hidden="true">HS<span>14</span></div><div class="founder-label">FOUNDER &amp; CREATOR · প্রতিষ্ঠাতা ও নির্মাতা</div><h2>Himaloy Barua<br><em>Surjo</em></h2><p class="founder-school">Student · Noubahini College, Dhaka<br>শিক্ষার্থী · নৌবাহিনী কলেজ, ঢাকা</p><div class="founder-rule"></div><p class="founder-quote">“A big vision can begin at any age.”<br>“বড় স্বপ্নের শুরু হতে পারে যেকোনো বয়সেই।”</p></div>
+<div class="founder-copy"><div class="eyebrow">A VISION FOUNDED AT JUST 14</div><h3>One young mind.<br><em>One ambitious vision.</em></h3>
+<p>LOXAS Store was founded by <strong>Himaloy Barua Surjo</strong> when he was just <strong>14 years old</strong>. As a student of Noubahini College, Dhaka, he took his first steps towards building a brand of his own—driven by curiosity, creativity and the determination to turn ideas into something real.</p>
+<p>LOXAS Store-এর প্রতিষ্ঠাতা <strong>হিমালয় বড়ুয়া সূর্য</strong>। মাত্র <strong>১৪ বছর বয়সে</strong>, নৌবাহিনী কলেজ, ঢাকার একজন শিক্ষার্থী থাকাকালীন সে নিজের একটি ব্র্যান্ড গড়ে তোলার যাত্রা শুরু করে। কৌতূহল, সৃজনশীলতা এবং নিজের ভাবনাকে বাস্তবে রূপ দেওয়ার ইচ্ছা থেকেই LOXAS-এর পথচলা।</p>
+<div class="founder-subhead">MORE THAN A STORE · শুধু একটি স্টোর নয়</div>
+<p>LOXAS brings different creative and digital ideas together—from the original SUKAMI comic universe to website-making services. The ambition is to create useful experiences, deliver thoughtful work and grow into a name people can confidently choose.</p>
+<p>LOXAS-এ একসঙ্গে জায়গা পেয়েছে সৃজনশীলতা ও ডিজিটাল উদ্যোগ—নিজস্ব SUKAMI কমিক ইউনিভার্স থেকে শুরু করে ওয়েবসাইট তৈরির সেবা পর্যন্ত। আমাদের লক্ষ্য হলো প্রয়োজনীয় ও মানসম্মত কাজের মাধ্যমে মানুষের আস্থা অর্জন করা এবং ধীরে ধীরে একটি পরিচিত ও বিশ্বাসযোগ্য ব্র্যান্ড হয়ে ওঠা।</p>
+<div class="founder-values"><span>CREATIVITY <small>সৃজনশীলতা</small></span><span>QUALITY <small>মান</small></span><span>TRUST <small>বিশ্বাস</small></span><span>INNOVATION <small>নতুনত্ব</small></span></div>
+<div class="founder-signoff">LOXAS STORE — BUILT FROM A DREAM. DRIVEN BY VISION.<br><span>একটি স্বপ্ন থেকে শুরু, লক্ষ্য আরও বহুদূর।</span></div></div></div></div>
+</section>
 <section class="section" id="loXasServices"><div class="heading"><small>ONE BRAND · TWO CREATIVE WORLDS</small><h2>What Can You Do at LOXAS?</h2><p>Shop original comics or order a website designed around your idea.</p></div><div class="steps"><article class="step"><b>01</b><h3>SUKAMI Comic Store</h3><p>Discover original comic stories, explore the collection and order your copy directly from LOXAS STORE.</p><a class="btn" style="display:inline-block;margin-top:10px" href="#collection">EXPLORE COMICS</a></article><article class="step"><b>02</b><h3>Website Making Service</h3><p>Get a personal, business, portfolio, e-commerce or custom website. Choose a package and share your requirements.</p><a class="btn" style="display:inline-block;margin-top:10px" href="services.html">VIEW PACKAGES</a></article><article class="step"><b>03</b><h3>Custom Website Requests</h3><p>Have a different idea? Tell us your preferred design, pages and features through our project request platform.</p><a class="btn" style="display:inline-block;margin-top:10px" href="services.html#request">START A PROJECT</a></article></div></section>
 <section class="section" id="collection"><div class="heading"><small>THE FIRST CHAPTER AND BEYOND</small><h2>The SUKAMI Collection</h2><p>Choose your chapter and begin the journey.</p></div><div class="catalog" id="catalog"><div class="empty">Loading the collection…</div></div></section>
-<section class="section story" id="about"><div class="eyebrow">OUR CREATIVE WORLD</div><h2 style="font:700 42px 'Playfair Display',serif">Stories Worth Discovering.</h2><p>BDBC_RRR brings original comic experiences to readers. SUKAMI is the beginning of a creative universe, built around characters, imagination and storytelling.</p></section>
+
 <section class="section"><div class="heading"><small>YOUR ORDER IN THREE STEPS</small><h2>How To Order</h2><p>Getting your comic is simple.</p></div><div class="steps"><article class="step"><b>01</b><h3>Place Your Order</h3><p>Choose your comic and submit your delivery details.</p></article><article class="step"><b>02</b><h3>Order Confirmation</h3><p>The store team reviews your order and confirms it.</p></article><article class="step"><b>03</b><h3>Receive Your Comic</h3><p>Your comic is delivered to the address you provide.</p></article></div></section>
 <footer><div><b>LOXAS STORE</b><br>COMICS · DIGITAL SERVICES · WEBSITE DESIGN</div><div><a href="tel:+8801874368933">HELP & SUPPORT · 01874368933</a> · <a href="services.html">WEBSITE MAKING SERVICE</a></div><button class="admin-link" onclick="location.href='admin.html'">ADMIN ACCESS</button></footer>
 <div class="modal" id="orderModal"><div class="panel"><button class="close" id="closeModal">×</button><h2>Place Your Order</h2><p id="chosenComic">Complete the details below.</p><form id="orderForm"><div class="field"><label>YOUR FULL NAME</label><input id="customerName" required maxlength="80" autocomplete="name" placeholder="Enter your name"></div><div class="field"><label>MOBILE NUMBER</label><input id="customerPhone" required maxlength="20" inputmode="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label>DELIVERY ADDRESS</label><textarea id="customerAddress" required maxlength="500" placeholder="House, road, area, district"></textarea></div><div class="field"><label>QUANTITY</label><input id="quantity" type="number" min="1" max="999" value="1" required></div><div class="total"><span id="totalLabel">Total · free delivery</span><span id="totalPrice">৳280</span></div><button class="full" type="submit">SUBMIT ORDER</button><p class="notice">Your details are used only to process this order.</p></form><div id="orderResult"></div></div></div>
