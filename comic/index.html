@@ -24,6 +24,7 @@
 const SUPABASE_URL='https://cregysquzypjyplfzytp.supabase.co';
 const SUPABASE_KEY='sb_publishable_MQGj5PXvLorUex5ziUGIlA_9et9Mt91';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+db.functions.invoke('track-page-view',{body:{path:location.pathname}}).catch(()=>{});
 const root=document.getElementById('content');
 const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
