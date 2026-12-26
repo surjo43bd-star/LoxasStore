@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Comic Details | LOXAS STORE</title>
+<meta name="description" content="Explore comic stories, characters and episode updates at LOXAS STORE.">
+<link rel="canonical" href="https://loxasstore.cc.cd/comic/">
+<meta property="og:type" content="product"><meta property="og:site_name" content="LOXAS STORE">
+<meta property="og:title" content="Explore Comics | LOXAS STORE">
+<meta property="og:description" content="Discover comic stories, characters and episode updates.">
+<meta property="og:image" content="https://loxasstore.cc.cd/sukami-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#121820;--muted:#697586;--paper:#f6f7f9;--gold:#bd9554;--line:#e4e8ed;--navy:#101d30}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'DM Sans',Arial,sans-serif}a{color:inherit}.top{padding:20px max(5vw,20px);background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:.16em;color:var(--navy)}.top a{text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.08em}.wrap{max-width:1120px;margin:auto;padding:44px 22px 80px}.crumb{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}.hero{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:44px;align-items:center}.cover{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:#dce2e9;box-shadow:0 24px 60px #17283b20}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:900}.title{font:800 clamp(34px,6vw,62px)/1.05 Georgia,serif;margin:10px 0 14px}.desc{color:#586576;max-width:620px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700}.price{font-size:26px;font-weight:900;margin:20px 0}.btn{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:14px 25px;font-weight:900;letter-spacing:.08em;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.section{margin-top:62px}.section h2{font:700 30px Georgia,serif;margin:0 0 16px}.story{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;color:#4c5868}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}.character{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.character img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#e5e9ef}.character div{padding:14px}.character h3{margin:0 0 5px}.character p{margin:0;color:var(--muted);font-size:13px}.countdown{background:linear-gradient(120deg,#101d30,#203955);color:#fff;padding:26px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.countdown strong{font-size:clamp(22px,4vw,36px)}.muted{color:var(--muted)}.error{text-align:center;padding:100px 20px}.hide{display:none!important}@media(max-width:720px){.hero{grid-template-columns:1fr;gap:25px}.cover{max-width:300px}.wrap{padding-top:28px}.section{margin-top:42px}.top{padding:16px 18px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../">LOXAS STORE</a><a href="../#catalog">← ALL COMICS</a></header>
+<main class="wrap" id="content"><p class="muted">Loading comic details…</p></main>
+<script>
+const SUPABASE_URL='https://cregysquzypjyplfzytp.supabase.co';
+const SUPABASE_KEY='sb_publishable_MQGj5PXvLorUex5ziUGIlA_9et9Mt91';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const root=document.getElementById('content');
+const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function countdown(date){const target=new Date(date).getTime();if(!Number.isFinite(target))return 'Date to be announced';const d=Math.max(0,target-Date.now()),days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);return d<=0?'The next episode is now due!':days+'d  '+hours+'h  '+mins+'m  '+secs+'s'}
+async function init(){
+ const slug=new URLSearchParams(location.search).get('slug');
+ if(!slug){root.innerHTML='<div class="error"><h1>Comic not found</h1><a href="../">Return to LOXAS STORE</a></div>';return}
+ const {data:p,error}=await db.from('sukami_comics').select('*').eq('slug',slug).maybeSingle();
+ if(error||!p){root.innerHTML='<div class="error"><h1>Comic not found</h1><p class="muted">This comic may have been removed or the link is incorrect.</p><a href="../">Return to LOXAS STORE</a></div>';return}
+ document.title=p.title+' | LOXAS STORE';
+ const chars=Array.isArray(p.character_gallery)?p.character_gallery:[];
+ const soldOut=p.stock_quantity!==null&&p.stock_quantity!==undefined&&Number(p.stock_quantity)<=0;
+ const canOrder=(p.available&&(!soldOut||p.preorder_enabled))||p.preorder_enabled;
+ const stockText=soldOut?(p.preorder_enabled?'Pre-orders open':'Sold Out'):(p.stock_quantity==null?'Available':p.stock_quantity+' copies in stock');
+ root.innerHTML='<div class="crumb"><a href="../">Home</a> / Comics / '+esc(p.title)+'</div><section class="hero"><img class="cover" src="'+esc(p.cover_url||'../sukami-cover.webp')+'" alt="'+esc(p.title)+' cover"><div><div class="eyebrow">LOXAS ORIGINAL COMIC</div><h1 class="title">'+esc(p.title)+'</h1><p class="desc">'+esc(p.description||'Discover this comic at LOXAS STORE.')+'</p><div class="meta"><span class="pill">'+esc(p.page_count?p.page_count+' pages':'Page count coming soon')+'</span><span class="pill">'+esc(p.language||'Language not set')+'</span><span class="pill">'+esc(stockText)+'</span></div><div class="price">'+money(p.price)+'</div><button class="btn" id="orderBtn" '+(canOrder?'':'disabled')+'>'+(soldOut?(p.preorder_enabled?'PRE-ORDER':'SOLD OUT'):(p.available?'ORDER NOW':'PRE-ORDER'))+'</button></div></section><section class="section"><h2>Story</h2><div class="story">'+esc(p.story||p.description||'The story will be added soon.')+'</div></section><section class="section"><h2>Character Gallery</h2><div class="gallery">'+(chars.length?chars.map(c=>'<article class="character">'+(c.image_url?'<img src="'+esc(c.image_url)+'" alt="'+esc(c.name)+'">':'<div style="aspect-ratio:4/5;background:#e5e9ef"></div>')+'<div><h3>'+esc(c.name||'Character')+'</h3><p>'+esc(c.description||'')+'</p></div></article>').join(''):'<p class="muted">Character profiles will be added soon.</p>')+'</div></section><section class="section"><div class="countdown"><div><div class="eyebrow">UPCOMING RELEASE</div><h2 style="margin:5px 0">'+esc(p.next_episode_label||'Next Episode')+'</h2><div class="muted" style="color:#c9d3df">'+(p.next_episode_at?'Release countdown':'Release date coming soon')+'</div></div><strong id="timer">'+(p.next_episode_at?countdown(p.next_episode_at):'Coming soon')+'</strong></div></section>';
+ document.getElementById('orderBtn').onclick=()=>location.href='../?comic='+encodeURIComponent(p.id);
+ if(p.next_episode_at)setInterval(()=>{const n=document.getElementById('timer');if(n)n.textContent=countdown(p.next_episode_at)},1000);
+}
+init();
+</script>
+</body></html>
