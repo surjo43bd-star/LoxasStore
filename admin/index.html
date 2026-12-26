@@ -193,6 +193,8 @@ body:has(#dashboard:not(.hide)) #loxasTopbar{display:flex}
 
 /* Simple congratulations-only launch screen */
 #lxCongratulations{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:24px;background:#0b1422;color:#f2d18b;text-align:center}.lx-congrats-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,7vw,76px);font-weight:800;letter-spacing:clamp(2px,.8vw,8px);line-height:1.15;text-shadow:0 4px 28px #d5ad6855}
+
+body.lx-launching #lxLaunchBar{display:none!important}#lxCongratulations{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#0b1422;color:#f2d18b;text-align:center;font-family:Georgia,serif;font-size:clamp(30px,7vw,76px);font-weight:800;letter-spacing:clamp(2px,.8vw,8px);line-height:1.15;text-shadow:0 4px 28px #d5ad6855}
 </style></head><body><div id="lxLaunchBar"><button id="lxLaunchNow" type="button">🚀 LAUNCH NOW</button></div>
 <main class="wrap"><header class="head"><div><h1>LOXAS STORE <span>· ADMIN DASHBOARD</span></h1><p class="muted">Store control centre · Secure online management</p></div><a class="btn soft" href="../">VIEW STORE ↗</a></header>
 <section id="loginBox" class="box login"><h2>Admin Login</h2><p class="muted">Sign in with the administrator account assigned to this store.</p><div class="field"><label>ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@example.com"></div><div class="field"><label for="password">PASSWORD</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Your password"><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><button class="btn gold" id="loginBtn">SIGN IN</button> <button class="btn soft" type="button" id="forgotPasswordBtn">FORGOT PASSWORD?</button><p class="muted" id="loginMsg"></p><div id="recoveryBox" class="hide"><h3>Set a New Password</h3><p class="muted">Enter a new password after opening the secure recovery link sent to your email.</p><div class="field"><label for="newPassword">NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div><div class="field"><label for="confirmNewPassword">CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter it again"></div><button class="btn gold" type="button" id="saveNewPassword">UPDATE PASSWORD</button></div></section>
@@ -383,46 +385,32 @@ initialize();
 (function(){
  const soundUrl='/assets/launch-sound.mp3';
  let busy=false;
- function playLaunchSound(){
-  return new Promise(resolve=>{
-   const audio=new Audio(soundUrl);
-   audio.preload='auto';
-   audio.volume=1;
-   audio.onended=resolve;
-   audio.onerror=resolve;
-   audio.play().catch(resolve);
-   setTimeout(resolve,11000);
-  });
- }
- function showCongratulations(){
-  const screen=document.createElement('div');
-  screen.id='lxCongratulations';
-  screen.setAttribute('role','status');
-  screen.setAttribute('aria-live','polite');
-  screen.innerHTML='<div class="lx-congrats-title">CONGRATULATIONS</div>';
-  document.body.appendChild(screen);
- }
  async function launch(){
   if(busy)return;
   busy=true;
-  const bar=document.getElementById('lxLaunchBar');
-  if(bar)bar.remove();
-  showCongratulations();
-  await playLaunchSound();
-  document.getElementById('lxCongratulations')?.remove();
-  const newBar=document.createElement('div');
-  newBar.id='lxLaunchBar';
-  const newButton=document.createElement('button');
-  newButton.id='lxLaunchNow';
-  newButton.type='button';
-  newButton.textContent='LAUNCH NOW';
-  newBar.appendChild(newButton);
-  document.body.insertBefore(newBar,document.body.firstChild);
-  newButton.addEventListener('click',launch);
-  busy=false;
+  document.body.classList.add('lx-launching');
+  let screen=document.getElementById('lxCongratulations');
+  if(!screen){
+   screen=document.createElement('div');
+   screen.id='lxCongratulations';
+   screen.setAttribute('role','status');
+   screen.textContent='CONGRATULATIONS';
+   document.body.appendChild(screen);
+  }
+  const audio=new Audio(soundUrl);
+  audio.volume=1;
+  const finish=function(){
+   document.body.classList.remove('lx-launching');
+   screen.remove();
+   busy=false;
+  };
+  audio.addEventListener('ended',finish,{once:true});
+  audio.addEventListener('error',finish,{once:true});
+  try{await audio.play();}catch(e){finish();}
+  setTimeout(finish,11000);
  }
- const initial=document.getElementById('lxLaunchNow');
- if(initial)initial.addEventListener('click',launch);
+ const button=document.getElementById('lxLaunchNow');
+ if(button)button.addEventListener('click',launch);
 })();
 </script>
 </body></html>
