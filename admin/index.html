@@ -59,6 +59,54 @@ th{background:#173858;color:#eaf2ff}td{border-bottom:1px solid #294969;color:#e2
  .summary-block .stat{min-height:88px}
  #packagePricing .price-grid{margin-top:12px}
 }
+
+/* LOXAS premium space / Earth dashboard theme */
+html{min-height:100%;background:#02050b}
+body{min-height:100vh;background:#02050b url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2400&q=90') center center/cover fixed no-repeat;color:#f4f7fc;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,rgba(1,5,12,.94),rgba(3,12,25,.82) 48%,rgba(1,5,12,.91)),radial-gradient(ellipse at 50% 35%,rgba(28,67,105,.28),transparent 65%)}
+.wrap{position:relative;z-index:1;max-width:1480px;padding:clamp(14px,2.4vw,34px)}
+.head{padding:12px 4px 22px;border-bottom:1px solid rgba(204,222,245,.16)}
+.head h1{font-size:clamp(19px,2vw,28px);letter-spacing:clamp(1px,.2vw,3px);text-shadow:0 4px 24px #000}
+.head span{color:#e8c47e}
+.head .btn{backdrop-filter:blur(14px)}
+.box{background:linear-gradient(145deg,rgba(11,30,52,.88),rgba(5,16,31,.91));border:1px solid rgba(145,185,224,.24);border-radius:17px;box-shadow:0 18px 50px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#loginBox{background:linear-gradient(145deg,rgba(10,29,50,.94),rgba(3,12,25,.96));border-color:rgba(220,188,126,.45);box-shadow:0 24px 80px #0009}
+#dashboard>.box{background:linear-gradient(145deg,rgba(10,30,52,.91),rgba(5,16,31,.94))}
+#dashboard>.box:first-child{border-top:3px solid #dfbd79}
+.stat{border:1px solid rgba(166,198,229,.12);border-radius:12px;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.total-panel{background:linear-gradient(110deg,rgba(25,61,94,.96),rgba(9,26,46,.96) 70%,rgba(39,43,54,.96));box-shadow:0 18px 48px #0007;border-radius:16px}
+.btn{border-radius:9px;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover{filter:brightness(1.13);transform:translateY(-1px);box-shadow:0 7px 18px #0004}
+.field input,.field textarea,.field select,.status,.price-item input{border-radius:9px;min-height:43px}
+table{min-width:850px}
+th{position:sticky;top:0;z-index:1}
+.scroll{border:1px solid rgba(160,192,222,.12);border-radius:10px}
+.summary-block{box-shadow:inset 0 1px rgba(255,255,255,.04)}
+#comicCollection,#deliverySettings,#comicOrders,#websiteServiceOrders,#packagePricing{border-radius:16px}
+.muted{color:#b4c5d9}
+@media(min-width:1500px){.wrap{max-width:1660px}.stats{gap:16px}.stat{padding:22px}.stat b{font-size:clamp(25px,2vw,34px)}}
+@media(max-width:700px){
+ body{background-attachment:scroll;background-position:center top}
+ .wrap{padding:12px}
+ .head{align-items:flex-start}
+ .head h1{font-size:19px;line-height:1.4}
+ .head .btn{font-size:10px;padding:10px}
+ #dashboard>.box{padding:14px;margin:14px 0}
+ #dashboard>.box>.row{align-items:flex-start}
+ #dashboard>.box>.row>div:last-child{display:flex;gap:7px;flex-wrap:wrap}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:13px;min-width:0}
+ .stat b{font-size:clamp(17px,5vw,23px);overflow-wrap:anywhere}
+ .stat small{font-size:9px;line-height:1.4}
+ .total-panel{padding:19px 16px}
+ .total-breakdown{line-height:1.7}
+ .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .price-item{min-width:0}
+ .price-item input{min-width:0}
+ .scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table{min-width:850px}
+}
+@media(max-width:390px){.stats{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr}.head{gap:8px}}
 </style></head><body><main class="wrap"><header class="head"><div><h1>LOXAS STORE <span>· ADMIN DASHBOARD</span></h1><p class="muted">Store control centre · Secure online management</p></div><a class="btn soft" href="../">VIEW STORE ↗</a></header>
 <section id="loginBox" class="box login"><h2>Admin Login</h2><p class="muted">Sign in with the administrator account assigned to this store.</p><div class="field"><label>ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@example.com"></div><div class="field"><label for="password">PASSWORD</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Your password"><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><button class="btn gold" id="loginBtn">SIGN IN</button> <button class="btn soft" type="button" id="forgotPasswordBtn">FORGOT PASSWORD?</button><p class="muted" id="loginMsg"></p><div id="recoveryBox" class="hide"><h3>Set a New Password</h3><p class="muted">Enter a new password after opening the secure recovery link sent to your email.</p><div class="field"><label for="newPassword">NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div><div class="field"><label for="confirmNewPassword">CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter it again"></div><button class="btn gold" type="button" id="saveNewPassword">UPDATE PASSWORD</button></div></section>
 <div id="dashboard" class="hide"><section class="box"><div class="row"><div><h2>Store Overview</h2><p class="muted">Live control centre for LOXAS STORE.</p></div><div><button class="btn soft" id="soundOn" type="button">SOUND OFF</button> <button class="btn soft" id="refresh">REFRESH</button> <button class="btn" id="logout">LOG OUT</button></div></div><section class="total-panel"><div class="total-label">TOTAL</div><div class="total-amount" id="grandTotal">৳0</div><div class="total-breakdown" id="totalBreakdown">Comic Store: ৳0 · Website Making: ৳0</div></section><div class="summary-block"><h3>COMIC STORE SUMMARY</h3><div class="stats"><div class="stat"><small>TOTAL ORDERS</small><b id="orderCount">0</b></div><div class="stat"><small>NEW ORDERS</small><b id="pendingCount">0</b></div><div class="stat"><small>TOTAL ORDER VALUE</small><b id="sales">৳0</b></div><div class="stat"><small>TODAY ORDER VALUE</small><b id="todaySales">৳0</b></div><div class="stat"><small>RECEIVED · DELIVERED</small><b id="received">৳0</b></div></div></div><div class="summary-block"><h3>WEBSITE MAKING SUMMARY</h3><div class="stats"><div class="stat"><small>WEBSITE REQUESTS</small><b id="serviceCount">0</b></div><div class="stat"><small>PENDING WEBSITE REQUESTS</small><b id="servicePending">0</b></div><div class="stat"><small>WEBSITE PACKAGE VALUE*</small><b id="serviceValue">৳0</b></div></div><p class="muted">*Website package value is an estimate, not confirmed or received income.</p></div><p class="muted">Comic order value excludes cancelled orders. Comic and website figures are kept separate.</p></section>
