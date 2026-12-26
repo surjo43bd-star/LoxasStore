@@ -382,13 +382,45 @@ initialize();
 (function(){
  const button=document.getElementById('lxLaunchNow');if(!button)return;
  button.addEventListener('click',function(){
+  if(button.dataset.launched==='yes')return;
+  button.dataset.launched='yes';
+  const bar=document.getElementById('lxLaunchBar');
+  if(bar)bar.remove();
   const layer=document.createElement('div');layer.id='lxLaunchFx';document.body.appendChild(layer);
   const colors=['#ffd166','#ffffff','#ff6b6b','#65d6ff','#c9a0ff','#8dffb3'];
-  for(let burst=0;burst<7;burst++){const cx=12+Math.random()*76,cy=14+Math.random()*58;for(let i=0;i<30;i++){const dot=document.createElement('i');dot.className='lx-firework';dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=colors[burst%colors.length];const a=Math.PI*2*i/30,r=65+Math.random()*95;dot.style.setProperty('--dx',Math.cos(a)*r+'px');dot.style.setProperty('--dy',Math.sin(a)*r+'px');layer.appendChild(dot)}}
-  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){const ctx=new AC();const duration=2.1,buffer=ctx.createBuffer(1,ctx.sampleRate*duration,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++){const t=i/ctx.sampleRate;const pulse=Math.pow(Math.max(0,Math.sin(t*19)*.5+.5),12);data[i]=(Math.random()*2-1)*pulse*.48}const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buffer;filter.type='highpass';filter.frequency.value=650;gain.gain.value=.75;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();src.onended=()=>ctx.close()}}
-  catch(e){}
-  button.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
-  setTimeout(()=>layer.remove(),1900);
+  for(let burst=0;burst<9;burst++){
+   const cx=8+Math.random()*84,cy=12+Math.random()*62;
+   for(let i=0;i<34;i++){
+    const dot=document.createElement('i');dot.className='lx-firework';
+    dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=colors[burst%colors.length];
+    const a=Math.PI*2*i/34,r=70+Math.random()*125;
+    dot.style.setProperty('--dx',Math.cos(a)*r+'px');dot.style.setProperty('--dy',Math.sin(a)*r+'px');
+    layer.appendChild(dot);
+   }
+  }
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(AC){
+    const ctx=new AC();
+    const duration=2.8,sampleRate=ctx.sampleRate;
+    const buffer=ctx.createBuffer(1,Math.ceil(sampleRate*duration),sampleRate);
+    const samples=buffer.getChannelData(0);
+    const claps=[];let time=0.04;
+    while(time<duration-0.08){claps.push({at:time,level:0.55+Math.random()*0.45});time+=0.065+Math.random()*0.105;}
+    for(let i=0;i<samples.length;i++){
+     const t=i/sampleRate;let envelope=0;
+     for(const clap of claps){const age=t-clap.at;if(age>=0&&age<0.095){const attack=Math.min(1,age/0.002);envelope+=clap.level*attack*Math.exp(-age*42);}}
+     samples[i]=(Math.random()*2-1)*Math.min(1,envelope)*0.9;
+    }
+    const source=ctx.createBufferSource(),band=ctx.createBiquadFilter(),high=ctx.createBiquadFilter(),gain=ctx.createGain();
+    source.buffer=buffer;band.type='bandpass';band.frequency.value=1850;band.Q.value=0.72;
+    high.type='highpass';high.frequency.value=420;gain.gain.value=0.95;
+    source.connect(band);band.connect(high);high.connect(gain);gain.connect(ctx.destination);
+    ctx.resume().then(()=>source.start()).catch(()=>{});
+    source.onended=()=>ctx.close();
+   }
+  }catch(e){}
+  setTimeout(()=>layer.remove(),2600);
  });
 })();
 </script>
