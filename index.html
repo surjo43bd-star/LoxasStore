@@ -121,6 +121,8 @@ footer{padding:28px clamp(16px,6vw,90px);gap:16px}
 
 /* Simple congratulations-only launch screen */
 #lxCongratulations{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:24px;background:#0b1422;color:#f2d18b;text-align:center}.lx-congrats-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,7vw,76px);font-weight:800;letter-spacing:clamp(2px,.8vw,8px);line-height:1.15;text-shadow:0 4px 28px #d5ad6855}
+
+body.lx-launching #lxLaunchBar{display:none!important}#lxCongratulations{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#0b1422;color:#f2d18b;text-align:center;font-family:Georgia,serif;font-size:clamp(30px,7vw,76px);font-weight:800;letter-spacing:clamp(2px,.8vw,8px);line-height:1.15;text-shadow:0 4px 28px #d5ad6855}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -183,46 +185,32 @@ if(document.getElementById('catalog'))loadStore().then(()=>{const comicId=new UR
 (function(){
  const soundUrl='/assets/launch-sound.mp3';
  let busy=false;
- function playLaunchSound(){
-  return new Promise(resolve=>{
-   const audio=new Audio(soundUrl);
-   audio.preload='auto';
-   audio.volume=1;
-   audio.onended=resolve;
-   audio.onerror=resolve;
-   audio.play().catch(resolve);
-   setTimeout(resolve,11000);
-  });
- }
- function showCongratulations(){
-  const screen=document.createElement('div');
-  screen.id='lxCongratulations';
-  screen.setAttribute('role','status');
-  screen.setAttribute('aria-live','polite');
-  screen.innerHTML='<div class="lx-congrats-title">CONGRATULATIONS</div>';
-  document.body.appendChild(screen);
- }
  async function launch(){
   if(busy)return;
   busy=true;
-  const bar=document.getElementById('lxLaunchBar');
-  if(bar)bar.remove();
-  showCongratulations();
-  await playLaunchSound();
-  document.getElementById('lxCongratulations')?.remove();
-  const newBar=document.createElement('div');
-  newBar.id='lxLaunchBar';
-  const newButton=document.createElement('button');
-  newButton.id='lxLaunchNow';
-  newButton.type='button';
-  newButton.textContent='LAUNCH NOW';
-  newBar.appendChild(newButton);
-  document.body.insertBefore(newBar,document.body.firstChild);
-  newButton.addEventListener('click',launch);
-  busy=false;
+  document.body.classList.add('lx-launching');
+  let screen=document.getElementById('lxCongratulations');
+  if(!screen){
+   screen=document.createElement('div');
+   screen.id='lxCongratulations';
+   screen.setAttribute('role','status');
+   screen.textContent='CONGRATULATIONS';
+   document.body.appendChild(screen);
+  }
+  const audio=new Audio(soundUrl);
+  audio.volume=1;
+  const finish=function(){
+   document.body.classList.remove('lx-launching');
+   screen.remove();
+   busy=false;
+  };
+  audio.addEventListener('ended',finish,{once:true});
+  audio.addEventListener('error',finish,{once:true});
+  try{await audio.play();}catch(e){finish();}
+  setTimeout(finish,11000);
  }
- const initial=document.getElementById('lxLaunchNow');
- if(initial)initial.addEventListener('click',launch);
+ const button=document.getElementById('lxLaunchNow');
+ if(button)button.addEventListener('click',launch);
 })();
 </script>
 </body></html>
