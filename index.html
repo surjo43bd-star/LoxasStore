@@ -111,7 +111,16 @@ footer{padding:28px clamp(16px,6vw,90px);gap:16px}
 @media(max-width:900px){.top{align-items:flex-start;padding:14px 5%;flex-direction:column}.links{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:3px 0 8px}.links a{display:inline-block}.links .btn{flex:0 0 auto}.hero-grid{grid-template-columns:1fr;min-height:0}.hero-comic{min-height:430px}.hero-service{min-height:440px}.payment-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.brand{font-size:13px;letter-spacing:2px}.top{gap:10px}.links{gap:16px;font-size:10px}.links .support-number{display:none}.hero{padding:12px}.hero-comic{min-height:390px;padding:25px 20px}.hero-comic h1{font-size:clamp(37px,11vw,55px)}.hero-comic .actions{gap:8px}.hero-comic .btn,.hero-comic .ghost{padding:12px 13px;font-size:10px}.hero-service{min-height:400px;padding:23px 19px}.service-art{height:210px}.screen{height:170px;width:82%;padding:12px}.screen-title{font-size:25px}.payment-process{padding:48px 16px}.payment-heading{margin-bottom:25px}.payment-steps{grid-template-columns:1fr;gap:11px}.payment-steps article{padding:20px}.payment-note{padding:17px}footer{font-size:10px}}
 @media(min-width:1500px){.hero-grid{max-width:1700px}.payment-inner{max-width:1450px}.payment-steps{gap:22px}.payment-steps article{padding:30px}}
-.details-link{display:inline-block;margin:12px 0 0;color:#52647a;font-size:11px;font-weight:900;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid #bd9554;padding-bottom:4px}.details-link:hover{color:#a77d3f}</style><script type="application/ld+json">
+.details-link{display:inline-block;margin:12px 0 0;color:#52647a;font-size:11px;font-weight:900;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid #bd9554;padding-bottom:4px}.details-link:hover{color:#a77d3f}
+/* LOXAS launch celebration */
+#lxLaunchBar{position:relative;z-index:30;display:flex;justify-content:center;align-items:center;padding:18px 14px;background:linear-gradient(110deg,#101827,#263b56,#101827);border-bottom:1px solid #d5ad68}
+#lxLaunchNow{border:1px solid #f4d99b;border-radius:6px;padding:16px 42px;background:linear-gradient(110deg,#d5ad68,#ffe3a6,#c99445);color:#17130c;font-weight:900;font-size:clamp(17px,2.4vw,23px);letter-spacing:3px;box-shadow:0 8px 30px #d5ad6844;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#lxLaunchNow:hover{transform:translateY(-2px) scale(1.025);box-shadow:0 12px 36px #d5ad6870}
+#lxLaunchFx{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden}
+.lx-firework{position:absolute;width:6px;height:6px;border-radius:50%;animation:lxBurst 1.35s ease-out forwards;box-shadow:0 0 9px 3px currentColor}
+@keyframes lxBurst{0%{transform:translate(0,0) scale(.2);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+@media(max-width:600px){#lxLaunchBar{padding:13px 10px}#lxLaunchNow{width:min(100%,360px);padding:14px 20px}}
+</style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "OnlineStore",
@@ -132,7 +141,8 @@ footer{padding:28px clamp(16px,6vw,90px);gap:16px}
   "url": "https://loxasstore.cc.cd/"
 }
 </script>
-</head><body>
+</head><body><div id="lxLaunchBar"><button id="lxLaunchNow" type="button">🚀 LAUNCH NOW</button></div>
+
 <nav class="top"><a class="brand" href="#home"><img src="loxas-logo.svg?v=3" alt="LOXAS"><span>LOXAS STORE</span></a><div class="links"><a href="#home">HOME</a><a href="comics/">SUKAMI COMICS</a><a href="websites/">WEBSITE MAKING</a><a href="websites/#services">WEBSITE PACKAGES</a><span class="support-number">SUPPORT · 01874368933</span><button class="btn" id="navOrder">ORDER NOW</button></div></nav>
 <header class="hero" id="home"><div class="hero-grid">
 <section class="hero-comic"><div class="hero-copy"><div class="eyebrow">THE WORLD OF ORIGINAL STORIES</div><h1>FIND YOUR NEXT<br><em>ADVENTURE.</em></h1><p>Discover a world of comics beyond SUKAMI. Explore exciting stories, unforgettable characters and fresh adventures from different creators—all in one place.</p><div class="actions"><button class="btn" onclick="location.href='comics/'">EXPLORE COMICS</button><button class="ghost" id="heroOrder">ORDER YOUR COPY</button></div></div></section>
@@ -166,5 +176,20 @@ function updateTotal(){if(!selected)return;const q=Math.max(1,Math.min(999,Math.
 document.getElementById('navOrder').onclick=()=>{location.href='comics/'};document.getElementById('heroOrder').onclick=()=>document.getElementById('navOrder').click();document.getElementById('closeModal').onclick=()=>document.getElementById('orderModal').classList.remove('open');document.getElementById('quantity').oninput=updateTotal;
 document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();if(!selected)return;const b=e.target.querySelector('button[type=submit]');b.disabled=true;b.textContent='SUBMITTING…';try{const {data,error}=await db.functions.invoke('create-comic-order',{body:{customer_name:document.getElementById('customerName').value.trim(),phone:document.getElementById('customerPhone').value.trim(),address:document.getElementById('customerAddress').value.trim(),comic_id:selected.id,quantity:Number(document.getElementById('quantity').value)}});if(error)throw error;if(!data?.success||!data?.order)throw new Error(data?.error||'Order could not be submitted.');document.getElementById('orderForm').style.display='none';document.getElementById('orderResult').innerHTML='<div class="success"><b>Order received successfully!</b><br>Your order code: '+data.order.order_code+'<br>Comic: '+data.order.comic_title+'<br>Quantity: '+data.order.quantity+'<br>Total: '+money(data.order.total)+'<br>We will contact you to confirm delivery.</div>'}catch(err){document.getElementById('orderResult').textContent=err.message||'Order could not be submitted. Please try again.'}finally{b.disabled=false;b.textContent='SUBMIT ORDER'}};
 if(document.getElementById('catalog'))loadStore().then(()=>{const comicId=new URLSearchParams(location.search).get('comic');if(comicId){const p=comics.find(x=>x.id===comicId);if(p)openOrder(p)}});
+</script>
+
+<script>
+(function(){
+ const button=document.getElementById('lxLaunchNow');if(!button)return;
+ button.addEventListener('click',function(){
+  const layer=document.createElement('div');layer.id='lxLaunchFx';document.body.appendChild(layer);
+  const colors=['#ffd166','#ffffff','#ff6b6b','#65d6ff','#c9a0ff','#8dffb3'];
+  for(let burst=0;burst<7;burst++){const cx=12+Math.random()*76,cy=14+Math.random()*58;for(let i=0;i<30;i++){const dot=document.createElement('i');dot.className='lx-firework';dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=colors[burst%colors.length];const a=Math.PI*2*i/30,r=65+Math.random()*95;dot.style.setProperty('--dx',Math.cos(a)*r+'px');dot.style.setProperty('--dy',Math.sin(a)*r+'px');layer.appendChild(dot)}}
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){const ctx=new AC();const duration=2.1,buffer=ctx.createBuffer(1,ctx.sampleRate*duration,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++){const t=i/ctx.sampleRate;const pulse=Math.pow(Math.max(0,Math.sin(t*19)*.5+.5),12);data[i]=(Math.random()*2-1)*pulse*.48}const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buffer;filter.type='highpass';filter.frequency.value=650;gain.gain.value=.75;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();src.onended=()=>ctx.close()}}
+  catch(e){}
+  button.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+  setTimeout(()=>layer.remove(),1900);
+ });
+})();
 </script>
 </body></html>
