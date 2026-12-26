@@ -73,6 +73,41 @@
 
 
 
+
+/* Premium responsive refresh */
+:root{--ink:#111722;--paper:#f5f6f8;--gold:#d9b875}
+body{overflow-x:hidden;background:#f5f6f8}
+.top{padding:0 clamp(16px,5vw,76px);min-height:76px;height:auto;gap:16px}
+.links{gap:clamp(10px,1.8vw,26px);flex-wrap:wrap;justify-content:flex-end}
+.links a,.links span{white-space:nowrap}
+.hero{min-height:0;padding:clamp(18px,3vw,42px) clamp(14px,4vw,60px);background:radial-gradient(ellipse at 50% 40%,#18304b,#080e18 78%)}
+.hero-grid{max-width:1600px;min-height:clamp(510px,46vw,690px);gap:clamp(12px,1.5vw,22px)}
+.hero-comic{min-width:0;padding:clamp(25px,4vw,58px);background-position:center;background-size:cover}
+.hero-comic h1{font-size:clamp(36px,5.2vw,78px);overflow-wrap:anywhere}
+.hero-comic p{font-size:clamp(12px,1vw,15px)}
+.hero-service{min-width:0;padding:clamp(22px,3vw,42px)}
+.service-art{height:clamp(190px,22vw,300px)}
+.screen{max-width:460px}
+.service-copy h2{font-size:clamp(32px,4vw,58px)}
+.payment-process{padding:clamp(48px,7vw,92px) clamp(16px,6vw,90px);background:linear-gradient(145deg,#f8f7f3,#e9edf2);color:#111a28}
+.payment-inner{max-width:1280px;margin:auto}
+.payment-heading{text-align:center;margin:0 auto 38px}
+.payment-heading>span{font-size:10px;letter-spacing:3px;font-weight:900;color:#a27b3f}
+.payment-heading h2{font:700 clamp(32px,4vw,48px)/1.1 'Playfair Display',serif;margin:12px 0}
+.payment-heading p{color:#687181;font-size:14px}
+.payment-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.payment-steps article{min-width:0;padding:25px 22px;background:#fff;border:1px solid #e1e5eb;border-radius:14px;box-shadow:0 12px 32px #15243a0b}
+.payment-steps i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#14243a;color:#e7c47f;font-style:normal;font-size:12px;font-weight:900}
+.payment-steps h3{font-size:16px;margin:19px 0 9px}
+.payment-steps p{font-size:13px;line-height:1.8;color:#687181;margin:0}
+.payment-note{max-width:850px;margin:26px auto 0;padding:20px 24px;background:#101c2c;color:#fff;border:1px solid #b89455;border-radius:12px}
+.payment-note strong{color:#e7c47f;font-size:13px}
+.payment-note p{font-size:12px;line-height:1.8;color:#d0d8e2}
+.payment-note a{display:inline-block;color:#e7c47f;font-size:11px;font-weight:900;letter-spacing:1px;margin-top:4px}
+footer{padding:28px clamp(16px,6vw,90px);gap:16px}
+@media(max-width:900px){.top{align-items:flex-start;padding:14px 5%;flex-direction:column}.links{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:3px 0 8px}.links a{display:inline-block}.links .btn{flex:0 0 auto}.hero-grid{grid-template-columns:1fr;min-height:0}.hero-comic{min-height:430px}.hero-service{min-height:440px}.payment-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.brand{font-size:13px;letter-spacing:2px}.top{gap:10px}.links{gap:16px;font-size:10px}.links .support-number{display:none}.hero{padding:12px}.hero-comic{min-height:390px;padding:25px 20px}.hero-comic h1{font-size:clamp(37px,11vw,55px)}.hero-comic .actions{gap:8px}.hero-comic .btn,.hero-comic .ghost{padding:12px 13px;font-size:10px}.hero-service{min-height:400px;padding:23px 19px}.service-art{height:210px}.screen{height:170px;width:82%;padding:12px}.screen-title{font-size:25px}.payment-process{padding:48px 16px}.payment-heading{margin-bottom:25px}.payment-steps{grid-template-columns:1fr;gap:11px}.payment-steps article{padding:20px}.payment-note{padding:17px}footer{font-size:10px}}
+@media(min-width:1500px){.hero-grid{max-width:1700px}.payment-inner{max-width:1450px}.payment-steps{gap:22px}.payment-steps article{padding:30px}}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,27 +130,24 @@
 }
 </script>
 </head><body>
-<nav class="top"><a class="brand" href="#home"><img src="loxas-logo.svg?v=3" alt="LOXAS"><span>LOXAS STORE</span></a><div class="links"><a href="#home">HOME</a><a href="comics/">SUKAMI COMICS</a><a href="websites/">WEBSITE MAKING</a><a href="#loXasServices">WHAT WE DO</a><a href="websites/#services">WEBSITE PACKAGES</a><a href="#about">OUR STORY</a><span class="support-number">SUPPORT · 01874368933</span><button class="btn" id="navOrder">ORDER NOW</button></div></nav>
+<nav class="top"><a class="brand" href="#home"><img src="loxas-logo.svg?v=3" alt="LOXAS"><span>LOXAS STORE</span></a><div class="links"><a href="#home">HOME</a><a href="comics/">SUKAMI COMICS</a><a href="websites/">WEBSITE MAKING</a><a href="websites/#services">WEBSITE PACKAGES</a><span class="support-number">SUPPORT · 01874368933</span><button class="btn" id="navOrder">ORDER NOW</button></div></nav>
 <header class="hero" id="home"><div class="hero-grid">
 <section class="hero-comic"><div class="hero-copy"><div class="eyebrow">THE WORLD OF ORIGINAL STORIES</div><h1>FIND YOUR NEXT<br><em>ADVENTURE.</em></h1><p>Discover a world of comics beyond SUKAMI. Explore exciting stories, unforgettable characters and fresh adventures from different creators—all in one place.</p><div class="actions"><button class="btn" onclick="location.href='comics/'">EXPLORE COMICS</button><button class="ghost" id="heroOrder">ORDER YOUR COPY</button></div></div></section>
 <a class="hero-service" href="websites/"><div class="service-art"><div class="screen"><div class="screen-bar">LOXAS DIGITAL STUDIO</div><div class="screen-title">YOUR<br>DREAM<br>WEBSITE</div><div class="screen-button">LET'S BUILD IT</div></div><div class="device-base"></div><div class="spark spark-one"></div><div class="spark spark-two"></div></div><div class="service-copy"><div class="eyebrow">LOXAS WEBSITE MAKING</div><h2>Make Your<br><em>Dream Website</em></h2><p>Personal · Business · Premium · E-commerce</p><span class="service-cta">EXPLORE WEBSITE PACKAGES →</span></div></a>
 </div></header>
-<section class="founder-story" id="about">
-<div class="founder-inner">
-<div class="founder-kicker">THE STORY BEHIND LOXAS · LOXAS-এর পেছনের গল্প</div>
-<div class="founder-grid">
-<div class="founder-intro"><div class="founder-label">FOUNDER &amp; CREATOR · প্রতিষ্ঠাতা ও নির্মাতা</div><h2><span class="notranslate">Himaloy Barua</span><br><em class="notranslate">Surjo</em></h2><p class="founder-school">Student of <strong>Noubahini College, Dhaka</strong><br><span lang="bn">নৌবাহিনী কলেজ, ঢাকা-এর শিক্ষার্থী</span></p><div class="founder-rule"></div><p class="founder-quote">“A big vision can begin at any age.”<br>“বড় স্বপ্নের শুরু হতে পারে যেকোনো বয়সেই।”</p></div>
-<div class="founder-copy"><div class="eyebrow">A VISION FOUNDED AT JUST 14</div><h3>One young mind.<br><em>One ambitious vision.</em></h3>
-<p>LOXAS Store was founded by <strong>Himaloy Barua Surjo</strong> when he was just <strong>14 years old</strong>. he took his first steps towards building a brand of his own—driven by curiosity, creativity and the determination to turn ideas into something real.</p>
-<p>LOXAS Store-এর প্রতিষ্ঠাতা <strong>হিমালয় বড়ুয়া সূর্য</strong>। মাত্র <strong>১৪ বছর বয়সে</strong> সে নিজের একটি ব্র্যান্ড গড়ে তোলার যাত্রা শুরু করে। কৌতূহল, সৃজনশীলতা এবং নিজের ভাবনাকে বাস্তবে রূপ দেওয়ার ইচ্ছা থেকেই LOXAS-এর পথচলা।</p>
-<div class="founder-subhead">MORE THAN A STORE · শুধু একটি স্টোর নয়</div>
-<p>LOXAS brings different creative and digital ideas together—from the original SUKAMI comic universe to website-making services. The ambition is to create useful experiences, deliver thoughtful work and grow into a name people can confidently choose.</p>
-<p>LOXAS-এ একসঙ্গে জায়গা পেয়েছে সৃজনশীলতা ও ডিজিটাল উদ্যোগ—নিজস্ব SUKAMI কমিক ইউনিভার্স থেকে শুরু করে ওয়েবসাইট তৈরির সেবা পর্যন্ত। আমাদের লক্ষ্য হলো প্রয়োজনীয় ও মানসম্মত কাজের মাধ্যমে মানুষের আস্থা অর্জন করা এবং ধীরে ধীরে একটি পরিচিত ও বিশ্বাসযোগ্য ব্র্যান্ড হয়ে ওঠা।</p>
-</div></div></div>
+<section class="payment-process" id="payment">
+  <div class="payment-inner">
+    <div class="payment-heading"><span>SECURE & CLEAR CHECKOUT</span><h2>How Payment Works</h2><p>Simple steps. Clear confirmation. No surprises.</p></div>
+    <div class="payment-steps">
+      <article><i>01</i><h3>Place Your Order</h3><p>Choose your comic or website service and submit the order/request form with the correct contact details.</p></article>
+      <article><i>02</i><h3>We Confirm With You</h3><p>LOXAS will contact you to confirm the order, final amount and delivery or project details.</p></article>
+      <article><i>03</i><h3>Get Payment Instructions</h3><p>We will share the available payment method and the correct payment details directly with you before you pay.</p></article>
+      <article><i>04</i><h3>Payment & Confirmation</h3><p>Complete the payment using the confirmed details, then keep your transaction receipt until your order is confirmed.</p></article>
+    </div>
+    <div class="payment-note"><strong>Important safety note</strong><p>Never share your PIN, password or OTP with anyone. LOXAS will never ask you for these secret codes. If you have a payment question, contact our support team.</p><a href="tel:01874368933">HELP & SUPPORT · 01874368933</a></div>
+  </div>
 </section>
-<section class="sukami-feature" id="sukami-story"><div class="sukami-feature-inner"><div class="sukami-cover-frame"><img src="sukami-cover.webp" alt="SUKAMI comic cover"></div><div class="sukami-feature-copy"><div class="eyebrow">LOXAS ORIGINAL COMIC</div><h2>Enter the <em>SUKAMI</em> Universe</h2><p>Sukume’s journey begins in a world filled with mysterious powers, unexpected discoveries and hidden truths. Follow a young hero as friendship, danger and secrets shape an adventure he never imagined.</p><a class="btn" href="comics/">EXPLORE SUKAMI →</a></div></div><div class="preview-note"><div><b>3-PAGE PREVIEW</b><p>The original comic page images are not in the current website files or media storage yet. Add 2–3 page images to publish the real preview here.</p></div><span>PREVIEW ART AWAITING UPLOAD</span></div></section>
-
-<section class="policy-section"><div class="heading"><small>STORE INFORMATION</small><h2>Payment, Delivery & Returns</h2><p>Clear information before you place an order.</p></div><div class="policy-grid"><article><b>Payment</b><p>We will contact you to confirm your order and explain the available payment method before dispatch. No online payment is collected through this form.</p></article><article><b>Delivery</b><p>Estimated delivery is 3–7 working days after confirmation. Timing can vary by location and courier service. Any delivery charge will be shown before confirmation.</p></article><article><b>Returns</b><p>If an item arrives damaged or incorrect, contact support within 48 hours of delivery with your order code and clear photos. Change-of-mind returns are not accepted.</p></article></div></section>\n<footer><div><b>LOXAS STORE</b><br>COMICS · DIGITAL SERVICES · WEBSITE DESIGN</div><div><span class="support-number">HELP & SUPPORT · 01874368933</span> · <a href="websites/">WEBSITE MAKING SERVICE</a></div></footer>
+<footer><div><b>LOXAS STORE</b><br>COMICS · DIGITAL SERVICES · WEBSITE DESIGN</div><div><span class="support-number">HELP & SUPPORT · 01874368933</span> · <a href="websites/">WEBSITE MAKING SERVICE</a></div></footer>
 <div class="modal" id="orderModal"><div class="panel"><button class="close" id="closeModal">×</button><h2>Place Your Order</h2><p id="chosenComic">Complete the details below.</p><div class="order-preview"><img id="orderCover" alt="Selected comic cover"><div><b id="orderComicName">SUKAMI</b><span>PRICE PER COPY</span><strong id="orderUnitPrice">৳0</strong></div></div><form id="orderForm"><div class="field"><label>YOUR FULL NAME</label><input id="customerName" required maxlength="80" autocomplete="name" placeholder="Enter your name"></div><div class="field"><label>MOBILE NUMBER</label><input id="customerPhone" required maxlength="20" inputmode="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label>DELIVERY ADDRESS</label><textarea id="customerAddress" required maxlength="500" placeholder="House, road, area, district"></textarea></div><div class="field"><label>QUANTITY</label><input id="quantity" type="number" min="1" max="999" value="1" required></div><div class="total"><span id="totalLabel">Total · free delivery</span><span id="totalPrice">৳280</span></div><button class="full" type="submit">SUBMIT ORDER</button><p class="notice">Your details are used only to process this order.</p></form><div id="orderResult"></div></div></div>
 <script>
 const SUPABASE_URL='https://cregysquzypjyplfzytp.supabase.co';
