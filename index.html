@@ -185,9 +185,13 @@ if(document.getElementById('catalog'))loadStore().then(()=>{const comicId=new UR
 (function(){
  const soundUrl='/assets/launch-sound.mp3';
  let busy=false;
- async function launch(){
+ const bar=document.getElementById('lxLaunchBar');
+ const button=document.getElementById('lxLaunchNow');
+ function launch(){
   if(busy)return;
   busy=true;
+  if(bar)bar.style.display='none';
+  if(button)button.disabled=true;
   document.body.classList.add('lx-launching');
   let screen=document.getElementById('lxCongratulations');
   if(!screen){
@@ -199,17 +203,23 @@ if(document.getElementById('catalog'))loadStore().then(()=>{const comicId=new UR
   }
   const audio=new Audio(soundUrl);
   audio.volume=1;
+  let finished=false;
+  let timer;
   const finish=function(){
+   if(finished)return;
+   finished=true;
+   clearTimeout(timer);
    document.body.classList.remove('lx-launching');
    screen.remove();
+   if(bar)bar.style.display='';
+   if(button)button.disabled=false;
    busy=false;
   };
   audio.addEventListener('ended',finish,{once:true});
   audio.addEventListener('error',finish,{once:true});
-  try{await audio.play();}catch(e){finish();}
-  setTimeout(finish,11000);
+  timer=setTimeout(finish,11000);
+  audio.play().catch(finish);
  }
- const button=document.getElementById('lxLaunchNow');
  if(button)button.addEventListener('click',launch);
 })();
 </script>
