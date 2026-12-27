@@ -323,7 +323,7 @@ async function pollLiveOrders(){
   orders.forEach(o=>{if(!beforeComic.has(o.id)){knownComicOrderIds.add(o.id);recentComicOrderIds.add(o.id);comicNew=true}});
   serviceOrders.forEach(o=>{if(!beforeService.has(o.id)){knownServiceOrderIds.add(o.id);recentServiceOrderIds.add(o.id);serviceNew=true}});
   platformOrders.forEach(o=>{if(!beforePlatform.has(o.id)){knownPlatformOrderIds.add(o.id);recentPlatformOrderIds.add(o.id);platformNew=true}});
-  updateTotalPaidOverview();
+  updateTotalPaidOverview();renderSalesGraph();
   if(comicNew||serviceNew||platformNew){if(comicNew)playChaChing();window.renderOrders?window.renderOrders():renderOrders();renderServiceOrders();businessOrderGroups.forEach(renderPlatformOrders)}else{if(window.renderOrders)window.renderOrders();}
   if(comicNew)setTimeout(()=>{orders.forEach(o=>recentComicOrderIds.delete(o.id));renderOrders()},15000);
   if(serviceNew)setTimeout(()=>{serviceOrders.forEach(o=>recentServiceOrderIds.delete(o.id));renderServiceOrders()},15000);
