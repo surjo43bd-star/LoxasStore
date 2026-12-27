@@ -256,6 +256,71 @@ body:has(#dashboard:not(.hide)) #loxasTopbar{left:232px;right:0;width:auto}
  #lxOverviewKpis{gap:11px;margin-bottom:14px}
  .lx-kpi{padding:15px}
 }
+
+/* FINAL ADMIN RESPONSIVE REPAIR — keep every feature, remove duplicate visual clutter */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+*,*:before,*:after{box-sizing:border-box}
+#loxasSidebar{width:196px;padding:18px 11px;gap:14px;overflow-y:auto;overflow-x:hidden}
+#loxasTopbar{left:196px;padding:0 16px;gap:10px;min-width:0}
+body:has(#dashboard:not(.hide)) .wrap{
+ width:calc(100% - 196px);max-width:none;margin:0 0 0 196px;
+ padding:82px clamp(12px,1.6vw,24px) 40px;min-width:0
+}
+.lx-brand{font-size:15px;padding:5px 8px 14px}
+.lx-nav{gap:4px}
+.lx-nav button{padding:10px 9px;font-size:12px;gap:9px;min-width:0}
+#lxGlobalSearch{max-width:250px;min-width:90px;padding:9px 11px}
+#lxPageTitle{font-size:15px}
+.lx-profile{font-size:11px}
+body:has(#dashboard:not(.hide)) .head{display:none}
+body:has(#dashboard:not(.hide)) .box{margin:11px 0;padding:16px;min-width:0}
+body:has(#dashboard:not(.hide)) .box h2{font-size:18px}
+body:has(#dashboard:not(.hide)) .muted{line-height:1.5}
+body:has(#dashboard:not(.hide)) #dashboard>.box:first-child{margin-top:0}
+body:has(#dashboard:not(.hide)) .scroll{max-width:100%;overflow-x:auto}
+body:has(#dashboard:not(.hide)) table{min-width:680px}
+body:has(#dashboard:not(.hide)) .grid,
+body:has(#dashboard:not(.hide)) .stats,
+body:has(#dashboard:not(.hide)) .price-grid,
+body:has(#dashboard:not(.hide)) #lxOverviewKpis{min-width:0}
+@media(max-width:1120px) and (min-width:761px){
+ #loxasSidebar{width:68px;padding:16px 7px}
+ #loxasSidebar .lx-brand{font-size:0;padding:5px 0 12px;text-align:center}
+ #loxasSidebar .lx-brand:before{content:'LX';font-size:17px;color:#E8B94A}
+ #loxasSidebar .lx-brand span{display:none}
+ #loxasSidebar .lx-nav button{font-size:0;justify-content:center;padding:12px 4px}
+ #loxasSidebar .lx-nav .lx-icon{font-size:17px}
+ #loxasSidebar .lx-collapse{font-size:0;text-align:center;padding:9px 3px}
+ #loxasSidebar .lx-collapse:after{content:'⇥';font-size:17px}
+ body:has(#dashboard:not(.hide)) .wrap{width:calc(100% - 68px);margin-left:68px;padding-left:14px;padding-right:14px}
+ #loxasTopbar{left:68px}
+}
+@media(max-width:760px){
+ #loxasSidebar{display:none!important}
+ body:has(#dashboard:not(.hide)) .wrap{width:100%;max-width:100%;margin:0;padding:76px 12px 90px}
+ #loxasTopbar{left:0;right:0;width:100%;height:60px;padding:0 10px;gap:7px}
+ #lxPageTitle{font-size:13px;white-space:nowrap}
+ #lxGlobalSearch{max-width:none;min-width:0;width:100%;padding:8px;font-size:11px}
+ .lx-profile{display:none}
+ .lx-top-action{min-width:32px;height:34px}
+ #lxMobileNav{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;gap:4px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#0e1628;border-top:1px solid #26304A;overflow-x:auto;overflow-y:hidden}
+ #lxMobileNav button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:62px;max-width:92px;padding:5px 7px;border:0;border-radius:8px;background:transparent;color:#9AA4BF;font-size:9px;white-space:nowrap}
+ #lxMobileNav button.active{background:#202b45;color:#F4F6FB}
+ #lxMobileNav svg{width:16px;height:16px;color:#E8B94A}
+ body:has(#dashboard:not(.hide)) .box{padding:13px;margin:10px 0}
+ body:has(#dashboard:not(.hide)) .box h2{font-size:16px}
+ body:has(#dashboard:not(.hide)) .stats,
+ body:has(#dashboard:not(.hide)) #lxOverviewKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:has(#dashboard:not(.hide)) .price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:has(#dashboard:not(.hide)) .row{flex-wrap:wrap}
+ body:has(#dashboard:not(.hide)) .row>*{max-width:100%;min-width:0}
+}
+@media(max-width:420px){
+ body:has(#dashboard:not(.hide)) .wrap{padding-left:9px;padding-right:9px}
+ #lxPageTitle{display:none}
+ body:has(#dashboard:not(.hide)) .price-grid,
+ body:has(#dashboard:not(.hide)) .stats{grid-template-columns:1fr}
+}
 </style></head><body>
 <main class="wrap"><header class="head"><div><h1>LOXAS STORE <span>· ADMIN DASHBOARD</span></h1><p class="muted">Store control centre · Secure online management</p></div><a class="btn soft" href="../">VIEW STORE ↗</a></header>
 <section id="loginBox" class="box login"><h2>Admin Login</h2><p class="muted">Sign in with the administrator account assigned to this store.</p><div class="field"><label>ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@example.com"></div><div class="field"><label for="password">PASSWORD</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Your password"><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><button class="btn gold" id="loginBtn" type="button">SIGN IN</button> <button class="btn soft" type="button" id="forgotPasswordBtn">FORGOT PASSWORD?</button><p class="muted" id="loginMsg"></p><div id="recoveryBox" class="hide"><h3>Set a New Password</h3><p class="muted">Enter a new password after opening the secure recovery link sent to your email.</p><div class="field"><label for="newPassword">NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div><div class="field"><label for="confirmNewPassword">CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter it again"></div><button class="btn gold" type="button" id="saveNewPassword">UPDATE PASSWORD</button></div></section>
