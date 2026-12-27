@@ -334,8 +334,8 @@ initialize();
 <script>
 (function(){
  const $=id=>document.getElementById(id);
- const items=[['overview','Overview','layout-dashboard'],['comicOrders','Orders','shopping-bag'],['comicCollection','Comics','book-open'],['lxCustomers','Customers','users'],['packagePricing','Settings','settings']];
- function go(id){const n=$(id==='overview'?'dashboard':id);if(!n)return;document.querySelectorAll('.lx-nav button,#lxMobileNav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));const t={overview:'Overview',comicOrders:'Orders',comicCollection:'Comics',lxCustomers:'Customers',packagePricing:'Settings',businessHub:'Business Hub'};$('lxPageTitle').textContent=t[id]||'Overview';n.scrollIntoView({behavior:'smooth',block:'start'})}
+ const items=[['overview','Overview','layout-dashboard'],['comicOrders','Orders','shopping-bag'],['comicCollection','Comics','book-open'],['packagePricing','Settings','settings']];
+ function go(id){const n=$(id==='overview'?'dashboard':id);if(!n)return;document.querySelectorAll('.lx-nav button,#lxMobileNav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));const t={overview:'Overview',comicOrders:'Orders',comicCollection:'Comics',packagePricing:'Settings',businessHub:'Business Hub'};$('lxPageTitle').textContent=t[id]||'Overview';n.scrollIntoView({behavior:'smooth',block:'start'})}
  const safe=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function setup(){
   if($('loxasSidebar'))return;
@@ -350,8 +350,7 @@ initialize();
    const k=document.createElement('section');k.id='lxOverviewKpis';k.innerHTML='<div class="lx-kpi"><div class="lx-kpi-head">TOTAL ORDER VALUE <span class="lx-kpi-icon">৳</span></div><div class="lx-kpi-value" id="lxTotalSales">৳0</div><div class="lx-kpi-note" id="lxTotalCompare">vs yesterday</div></div><div class="lx-kpi"><div class="lx-kpi-head">TODAY’S ORDER VALUE <span class="lx-kpi-icon">↗</span></div><div class="lx-kpi-value" id="lxTodaySales">৳0</div><div class="lx-kpi-note" id="lxTodayCompare">vs yesterday</div></div><div class="lx-kpi"><div class="lx-kpi-head">TOTAL ORDERS <span class="lx-kpi-icon">▤</span></div><div class="lx-kpi-value" id="lxTotalOrders">0</div><div class="lx-kpi-note" id="lxOrdersCompare">vs yesterday</div></div><div class="lx-kpi"><div class="lx-kpi-head">RECEIVED VALUE <span class="lx-kpi-icon">✓</span></div><div class="lx-kpi-value" id="lxReceived">৳0</div><div class="lx-kpi-note" id="lxReceivedCompare">vs yesterday</div></div>';
    dash.insertBefore(k,dash.firstElementChild);
    const p=document.createElement('div');p.id='lxOverviewPanels';p.innerHTML='<section class="lx-panel"><h3>Best-selling comics</h3><div id="lxBestSelling" class="lx-empty">No comic sales yet.</div></section><section class="lx-panel"><h3>Latest 5 orders</h3><div id="lxRecentOrders" class="lx-empty">No orders received yet.</div></section>';dash.insertBefore(p,dash.children[1].nextSibling);
-   const customer=document.createElement('section');customer.id='lxCustomers';customer.className='box';customer.innerHTML='<div class="row"><div><h2>Customers</h2><p class="muted">Customer totals calculated from comic orders.</p></div></div><div class="scroll"><table style="min-width:600px"><thead><tr><th>Customer</th><th>Mobile</th><th>Orders</th><th>Total Order Value</th></tr></thead><tbody id="lxCustomerRows"><tr><td colspan="4">No customers yet.</td></tr></tbody></table></div>';
-   const pkg=$('packagePricing');if(pkg)dash.insertBefore(customer,pkg);const sales=$('salesAnalytics'),analytics=$('pageAnalytics');if(sales)dash.insertBefore(sales,customer);if(analytics)dash.insertBefore(analytics,customer);
+
   }
   const h=document.querySelector('.head');if(h)h.classList.add('hide');
  }
@@ -364,8 +363,6 @@ initialize();
   const best={};active.forEach(o=>{const k=o.comic_title||'Comic';best[k]=(best[k]||0)+Number(o.quantity||1)});const rank=Object.entries(best).sort((a,b)=>b[1]-a[1]).slice(0,5);
   $('lxBestSelling').innerHTML=rank.length?rank.map(([n,c],i)=>'<div class="lx-data-row"><span>'+(i+1)+'. '+safe(n)+'</span><strong>'+c+' sold</strong></div>').join(''):'<div class="lx-empty">No comic sales yet. Sales will appear here after orders arrive.</div>';
   const recent=os.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);$('lxRecentOrders').innerHTML=recent.length?recent.map(o=>'<div class="lx-data-row"><span>'+safe(o.customer_name)+'<br><small style="color:#9AA4BF">'+safe(o.order_code||o.comic_title||'Comic order')+'</small></span><strong>'+money(o.total)+'</strong></div>').join(''):'<div class="lx-empty">No orders received yet.</div>';
-  const customers={};os.forEach(o=>{const key=String(o.phone||o.customer_name||'Unknown');if(!customers[key])customers[key]={name:o.customer_name||'—',phone:o.phone||'—',orders:0,total:0};customers[key].orders++;customers[key].total+=Number(o.total||0)});
-  const list=Object.values(customers).sort((a,b)=>b.total-a.total);$('lxCustomerRows').innerHTML=list.length?list.map(c=>'<tr><td>'+safe(c.name)+'</td><td>'+safe(c.phone)+'</td><td>'+c.orders+'</td><td>'+money(c.total)+'</td></tr>').join(''):'<tr><td colspan="4" class="muted">No customers yet. Customer records will appear after orders arrive.</td></tr>';
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
