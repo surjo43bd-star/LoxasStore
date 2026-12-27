@@ -1080,7 +1080,7 @@ const businessOrderGroups=[
 let platformOrders=[];
 async function loadPlatformOrders(){
  const {data,error}=await db.from('loxas_business_orders').select('*').order('created_at',{ascending:false});
- if(error){businessOrderGroups.forEach(g=>{const n=el(g.rows);if(n)n.innerHTML='<tr><td colspan="7">Could not load requests: '+error.message+'</td></tr>'});return}
+ if(error){businessOrderGroups.forEach(g=>{const n=el(g.rows);if(n)n.innerHTML='<tr><td colspan="9">Could not load requests: '+error.message+'</td></tr>'});return}
  platformOrders=data||[];businessOrderGroups.forEach(g=>renderPlatformOrders(g));updateGrandTotal();
 }
 function renderPlatformOrders(g){
@@ -1088,7 +1088,7 @@ function renderPlatformOrders(g){
  const term=(search?.value||'').toLowerCase();
  const list=platformOrders.filter(o=>o.business_id===g.id&&[o.customer_name,o.contact,o.requirements,o.budget].join(' ').toLowerCase().includes(term));
  root.innerHTML='';
- if(!list.length){root.innerHTML='<tr><td colspan="7" class="muted">No requests received yet.</td></tr>';return}
+ if(!list.length){root.innerHTML='<tr><td colspan="9" class="muted">No requests received yet.</td></tr>';return}
  list.forEach(o=>{
   const tr=document.createElement('tr');
   [o.customer_name,o.contact,o.requirements,o.budget||'—',new Date(o.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.append(td)});
