@@ -249,6 +249,11 @@ body.lx-launching #lxLaunchBar{display:none!important}#lxCongratulations{positio
 
 </section>
 <section class="box" id="packagePricing"><div class="row"><div><h2>Website Package Pricing</h2><p class="muted">Change public package prices here. Updates sync to the Website Making page.</p></div><span class="business-tag tag-web">LOXAS DIGITAL</span></div><div class="price-grid"><div class="price-item"><label>Basic Website (BDT)</label><input id="priceBasic" type="number" min="0" value="1999"></div><div class="price-item"><label>Business Website (BDT)</label><input id="priceBusiness" type="number" min="0" value="3999"></div><div class="price-item"><label>Premium Website (BDT)</label><input id="pricePremium" type="number" min="0" value="7999"></div><div class="price-item"><label>E-commerce Website (BDT)</label><input id="priceEcommerce" type="number" min="0" value="11999"></div><div class="price-item"><label>Custom Platform starting price (BDT)</label><input id="priceCustom" type="number" min="0" value="14999"></div><div class="price-item"><label>Consultation (BDT)</label><input id="priceConsultation" type="number" min="0" value="0"></div></div><p><button class="btn gold" id="savePackagePrices">SAVE PACKAGE PRICES</button> <span class="muted" id="packagePriceMsg"></span></p></section>
+
+<section class="box" id="videoPriceSettings"><div class="row"><div><h2>LOXAS Video Editing Price</h2><p class="muted">Set the three public package prices for Video Editing.</p></div><span class="business-tag">VIDEO EDITING</span></div><div class="price-grid"><div class="price-item"><label>Short Video Edit (BDT)</label><input id="videoPrice0" type="number" min="0"></div><div class="price-item"><label>Creator Video (BDT)</label><input id="videoPrice1" type="number" min="0"></div><div class="price-item"><label>Extended Edit (BDT)</label><input id="videoPrice2" type="number" min="0"></div></div><p><button class="btn gold" id="saveVideoPrices" type="button">SAVE VIDEO EDITING PRICES</button> <span class="muted" id="videoPriceMsg"></span></p></section>
+<section class="box" id="designPriceSettings"><div class="row"><div><h2>LOXAS Design Creation Price</h2><p class="muted">Set the three public package prices for Design Creation.</p></div><span class="business-tag">DESIGN STUDIO</span></div><div class="price-grid"><div class="price-item"><label>Social Media Design (BDT)</label><input id="designPrice0" type="number" min="0"></div><div class="price-item"><label>Poster or Banner (BDT)</label><input id="designPrice1" type="number" min="0"></div><div class="price-item"><label>Logo Starter (BDT)</label><input id="designPrice2" type="number" min="0"></div></div><p><button class="btn gold" id="saveDesignPrices" type="button">SAVE DESIGN CREATION PRICES</button> <span class="muted" id="designPriceMsg"></span></p></section>
+<section class="box" id="merchPriceSettings"><div class="row"><div><h2>LOXAS Made to Be Yours Price</h2><p class="muted">Set the three public design package prices for Custom Merchandise.</p></div><span class="business-tag">CUSTOM MERCHANDISE</span></div><div class="price-grid"><div class="price-item"><label>Sticker Concept (BDT)</label><input id="merchPrice0" type="number" min="0"></div><div class="price-item"><label>Poster Design (BDT)</label><input id="merchPrice1" type="number" min="0"></div><div class="price-item"><label>Notebook Concept (BDT)</label><input id="merchPrice2" type="number" min="0"></div></div><p><button class="btn gold" id="saveMerchPrices" type="button">SAVE MADE TO BE YOURS PRICES</button> <span class="muted" id="merchPriceMsg"></span></p></section>
+
 <section class="box" id="comicCollection"><div class="row"><h2>Comic Collection <span class="business-tag tag-comic">SUKAMI COMIC</span></h2><button class="btn gold" id="addComic">+ ADD COMIC</button></div><p class="muted">Add new SUKAMI chapters, update prices and covers, or mark a comic unavailable.</p><div class="scroll"><table><thead><tr><th>Cover</th><th>Comic</th><th>Price</th><th>Availability</th><th>Actions</th></tr></thead><tbody id="comicRows"></tbody></table></div></section>
 <section class="box hide" id="comicEditor"><h2 id="editorTitle">Add Comic</h2><div class="grid"><div class="field"><label>TITLE</label><input id="comicTitle" placeholder="SUKAMI 2"></div><div class="field"><label>PRICE (BDT)</label><input id="comicPrice" type="number" min="0"></div><div class="field"><label>OLD PRICE (OPTIONAL)</label><input id="comicOld" type="number" min="0"></div><div class="field"><label>SELECT COVER IMAGE</label><input id="comicImageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG or WebP · maximum 5 MB</small><img id="comicImagePreview" class="cover-preview hide" alt="Selected comic cover preview"><label style="margin-top:12px">OR IMAGE URL (OPTIONAL)</label><input id="comicCover" placeholder="https://..."></div><div class="field"><label>SHORT DESCRIPTION</label><textarea id="comicDescription"></textarea></div><div class="field"><label>FULL STORY / SYNOPSIS</label><textarea id="comicStory" rows="5" placeholder="Write the comic story or synopsis..."></textarea></div><div class="field"><label>PAGE COUNT</label><input id="comicPageCount" type="number" min="1" placeholder="e.g. 16"></div><div class="field"><label>LANGUAGE</label><input id="comicLanguage" placeholder="Bangla / English"></div><div class="field"><label>STOCK QUANTITY (blank = not tracked)</label><input id="comicStock" type="number" min="0" placeholder="e.g. 20"></div><div class="field"><label>CHARACTER GALLERY (one per line: Name | Image URL | Description)</label><textarea id="comicCharacters" rows="5" placeholder="Sukume | https://... | Main character"></textarea></div><div class="field"><label>NEXT EPISODE DATE & TIME</label><input id="comicNextEpisode" type="datetime-local"></div><div class="field"><label>NEXT EPISODE LABEL</label><input id="comicEpisodeLabel" placeholder="Next Episode"></div><div class="field"><label>DISPLAY ORDER</label><input id="comicSort" type="number" value="1"></div></div><label class="toggle"><input id="comicAvailable" type="checkbox" checked> Available for order</label><label class="toggle"><input id="comicPreorder" type="checkbox"> Allow pre-orders when sold out</label><p><button class="btn gold" id="saveComic">SAVE COMIC</button> <button class="btn soft" id="cancelComic">CANCEL</button></p><p class="muted" id="comicMsg"></p></section>
 <section class="box" id="deliverySettings"><h2>Delivery Settings <span class="business-tag">COMIC STORE</span></h2><label class="toggle"><input id="freeDelivery" type="checkbox"> Free delivery enabled</label><div class="field"><label>DELIVERY CHARGE WHEN FREE DELIVERY IS OFF (BDT)</label><input id="deliveryCharge" type="number" min="0" value="0"></div><button class="btn gold" id="saveSettings">SAVE SETTINGS</button><span class="muted" id="settingsMsg"></span></section>
@@ -1148,7 +1153,42 @@ body:has(#dashboard:not(.hide)) #loxasTopbar{left:232px;right:0;width:auto}
  body:has(#dashboard:not(.hide)) .wrap{padding:74px 11px 96px}
  body:has(#dashboard:not(.hide)) .box{margin:12px 0;padding:16px}
 }
-</style></head><body><h1>LOXAS STORE</h1><small>COMIC ORDER PACKING SLIP</small><div class="line"></div><div class="row"><b>Order Number</b><span>'+safe(o.order_code)+'</span></div><div class="row"><b>Order Date</b><span>'+safe(new Date(o.created_at).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'}))+'</span></div><div class="line"></div><h3>Delivery Details</h3><p><b>'+safe(o.customer_name)+'</b><br>'+safe(o.phone)+'</p><div class="address">'+safe(o.address)+'</div><div class="line"></div><h3>Items</h3><div class="row"><span>'+safe(o.comic_title)+'</span><b>Qty: '+safe(o.quantity)+'</b></div><div class="row"><span>Total</span><b>'+safe(money(o.total))+'</b></div><p><small>Status: '+safe(o.status)+'</small></p><div class="line"></div><p>Thank you for choosing LOXAS STORE.</p></body></html>';
+</style></head><body><h1>LOXAS STORE</h1><small>COMIC ORDER PACKING SLIP</small><div class="line"></div><div class="row"><b>Order Number</b><span>'+safe(o.order_code)+'</span></div><div class="row"><b>Order Date</b><span>'+safe(new Date(o.created_at).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'}))+'</span></div><div class="line"></div><h3>Delivery Details</h3><p><b>'+safe(o.customer_name)+'</b><br>'+safe(o.phone)+'</p><div class="address">'+safe(o.address)+'</div><div class="line"></div><h3>Items</h3><div class="row"><span>'+safe(o.comic_title)+'</span><b>Qty: '+safe(o.quantity)+'</b></div><div class="row"><span>Total</span><b>'+safe(money(o.total))+'</b></div><p><small>Status: '+safe(o.status)+'</small></p><div class="line"></div><p>Thank you for choosing LOXAS STORE.</p>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const groups=[
+  {slug:'video-editing',prefix:'video',save:'saveVideoPrices',msg:'videoPriceMsg',fallback:[500,1200,2500]},
+  {slug:'design-studio',prefix:'design',save:'saveDesignPrices',msg:'designPriceMsg',fallback:[300,500,1500]},
+  {slug:'custom-merchandise',prefix:'merch',save:'saveMerchPrices',msg:'merchPriceMsg',fallback:[100,250,350]}
+ ];
+ const cache={};
+ async function load(){
+  for(const g of groups){
+   const {data,error}=await db.from('loxas_businesses').select('id,slug,price_label').eq('slug',g.slug).maybeSingle();
+   if(error||!data){$(g.msg).textContent=error?error.message:'Platform record not found.';continue}
+   cache[g.slug]=data;
+   let prices=g.fallback;try{const parsed=JSON.parse(data.price_label||'');if(Array.isArray(parsed.prices)&&parsed.prices.length===3)prices=parsed.prices.map(Number)}catch(e){}
+   prices.forEach((v,i)=>$(g.prefix+'Price'+i).value=Number.isFinite(v)?v:g.fallback[i]);
+  }
+ }
+ async function save(g){
+  const row=cache[g.slug];if(!row){$(g.msg).textContent='Platform record not loaded. Refresh the page.';return}
+  const prices=[0,1,2].map(i=>Number($(g.prefix+'Price'+i).value));
+  if(prices.some(v=>!Number.isFinite(v)||v<0)){ $(g.msg).textContent='Enter valid prices (0 or higher).';return}
+  const btn=$(g.save);btn.disabled=true;$(g.msg).textContent='Saving…';
+  const payload={version:1,prices};
+  const {error}=await db.from('loxas_businesses').update({price_label:JSON.stringify(payload),updated_at:new Date().toISOString()}).eq('id',row.id);
+  btn.disabled=false;
+  if(error){$(g.msg).textContent='Save failed: '+error.message;return}
+  row.price_label=JSON.stringify(payload);$(g.msg).textContent='Saved. Public package prices are updated.';
+ }
+ groups.forEach(g=>$(g.save).addEventListener('click',()=>save(g)));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+})();
+</script>
+
+</body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),300)
 }
 async function editOrder(o){const name=prompt('Customer name:',o.customer_name);if(name===null)return;const phone=prompt('Mobile number:',o.phone);if(phone===null)return;const address=prompt('Delivery address:',o.address);if(address===null)return;const q=Number(prompt('Quantity:',o.quantity));if(!Number.isInteger(q)||q<1||q>999){alert('Invalid quantity');return}const total=q*Number(o.unit_price)+Number(o.delivery_fee);const {error}=await db.from('sukami_orders').update({customer_name:name.trim(),phone:phone.trim(),address:address.trim(),quantity:q,total}).eq('id',o.id);if(error)alert(error.message);await loadOrders()}
@@ -1168,8 +1208,8 @@ initialize();
 <script>
 (function(){
  const $=id=>document.getElementById(id);
- const items=[['overview','Overview','layout-dashboard'],['comicOrders','Orders','shopping-bag'],['comicCollection','Comics','book-open'],['packagePricing','Settings','settings']];
- function go(id){const n=$(id==='overview'?'dashboard':id);if(!n)return;document.querySelectorAll('.lx-nav button,#lxMobileNav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));const t={overview:'Overview',comicOrders:'Orders',comicCollection:'Comics',packagePricing:'Settings',businessHub:'Business Hub'};$('lxPageTitle').textContent=t[id]||'Overview';n.scrollIntoView({behavior:'smooth',block:'start'})}
+ const items=[['overview','Overview','layout-dashboard'],['comicOrders','Orders','shopping-bag'],['comicCollection','SUKAMI Comic Price','book-open'],['packagePricing','Website Package Price','globe'],['videoPriceSettings','Video Editing Price','video'],['designPriceSettings','Design Creation Price','palette'],['merchPriceSettings','Made to Be Yours Price','shopping-bag']];
+ function go(id){const n=$(id==='overview'?'dashboard':id);if(!n)return;document.querySelectorAll('.lx-nav button,#lxMobileNav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));const t={overview:'Overview',comicOrders:'Orders',comicCollection:'SUKAMI Comic Price',packagePricing:'Website Package Price',videoPriceSettings:'Video Editing Price',designPriceSettings:'Design Creation Price',merchPriceSettings:'Made to Be Yours Price',businessHub:'Business Hub'};$('lxPageTitle').textContent=t[id]||'Overview';n.scrollIntoView({behavior:'smooth',block:'start'})}
  const safe=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function setup(){
   if($('loxasSidebar'))return;
