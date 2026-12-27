@@ -1154,39 +1154,6 @@ body:has(#dashboard:not(.hide)) #loxasTopbar{left:232px;right:0;width:auto}
  body:has(#dashboard:not(.hide)) .box{margin:12px 0;padding:16px}
 }
 </style></head><body><h1>LOXAS STORE</h1><small>COMIC ORDER PACKING SLIP</small><div class="line"></div><div class="row"><b>Order Number</b><span>'+safe(o.order_code)+'</span></div><div class="row"><b>Order Date</b><span>'+safe(new Date(o.created_at).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'}))+'</span></div><div class="line"></div><h3>Delivery Details</h3><p><b>'+safe(o.customer_name)+'</b><br>'+safe(o.phone)+'</p><div class="address">'+safe(o.address)+'</div><div class="line"></div><h3>Items</h3><div class="row"><span>'+safe(o.comic_title)+'</span><b>Qty: '+safe(o.quantity)+'</b></div><div class="row"><span>Total</span><b>'+safe(money(o.total))+'</b></div><p><small>Status: '+safe(o.status)+'</small></p><div class="line"></div><p>Thank you for choosing LOXAS STORE.</p>
-<script>
-(function(){
- const $=id=>document.getElementById(id);
- const groups=[
-  {slug:'video-editing',prefix:'video',save:'saveVideoPrices',msg:'videoPriceMsg',fallback:[500,1200,2500]},
-  {slug:'design-studio',prefix:'design',save:'saveDesignPrices',msg:'designPriceMsg',fallback:[300,500,1500]},
-  {slug:'custom-merchandise',prefix:'merch',save:'saveMerchPrices',msg:'merchPriceMsg',fallback:[100,250,350]}
- ];
- const cache={};
- async function load(){
-  for(const g of groups){
-   const {data,error}=await db.from('loxas_businesses').select('id,slug,price_label').eq('slug',g.slug).maybeSingle();
-   if(error||!data){$(g.msg).textContent=error?error.message:'Platform record not found.';continue}
-   cache[g.slug]=data;
-   let prices=g.fallback;try{const parsed=JSON.parse(data.price_label||'');if(Array.isArray(parsed.prices)&&parsed.prices.length===3)prices=parsed.prices.map(Number)}catch(e){}
-   prices.forEach((v,i)=>$(g.prefix+'Price'+i).value=Number.isFinite(v)?v:g.fallback[i]);
-  }
- }
- async function save(g){
-  const row=cache[g.slug];if(!row){$(g.msg).textContent='Platform record not loaded. Refresh the page.';return}
-  const prices=[0,1,2].map(i=>Number($(g.prefix+'Price'+i).value));
-  if(prices.some(v=>!Number.isFinite(v)||v<0)){ $(g.msg).textContent='Enter valid prices (0 or higher).';return}
-  const btn=$(g.save);btn.disabled=true;$(g.msg).textContent='Saving…';
-  const payload={version:1,prices};
-  const {error}=await db.from('loxas_businesses').update({price_label:JSON.stringify(payload),updated_at:new Date().toISOString()}).eq('id',row.id);
-  btn.disabled=false;
-  if(error){$(g.msg).textContent='Save failed: '+error.message;return}
-  row.price_label=JSON.stringify(payload);$(g.msg).textContent='Saved. Public package prices are updated.';
- }
- groups.forEach(g=>$(g.save).addEventListener('click',()=>save(g)));
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
-})();
-</script>
 
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),300)
@@ -1357,4 +1324,41 @@ initialize();
  $('addBusiness').onclick=()=>edit(null);$('saveBusiness').onclick=save;$('cancelBusiness').onclick=()=>$('businessEditor').classList.add('hide');$('refreshBusinesses').onclick=loadBusinesses;
 })();
 </script>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const groups=[
+  {slug:'video-editing',prefix:'video',save:'saveVideoPrices',msg:'videoPriceMsg',fallback:[500,1200,2500]},
+  {slug:'design-studio',prefix:'design',save:'saveDesignPrices',msg:'designPriceMsg',fallback:[300,500,1500]},
+  {slug:'custom-merchandise',prefix:'merch',save:'saveMerchPrices',msg:'merchPriceMsg',fallback:[100,250,350]}
+ ];
+ const cache={};
+ async function load(){
+  if(!db)return;
+  for(const g of groups){
+   const {data,error}=await db.from('loxas_businesses').select('id,slug,price_label').eq('slug',g.slug).maybeSingle();
+   if(error||!data){$(g.msg).textContent=error?error.message:'Platform record not found.';continue}
+   cache[g.slug]=data;
+   let prices=g.fallback;try{const parsed=JSON.parse(data.price_label||'');if(Array.isArray(parsed.prices)&&parsed.prices.length===3)prices=parsed.prices.map(Number)}catch(e){}
+   prices.forEach((v,i)=>$(g.prefix+'Price'+i).value=Number.isFinite(v)?v:g.fallback[i]);
+  }
+ }
+ async function save(g){
+  const row=cache[g.slug];if(!row){$(g.msg).textContent='Sign in and refresh the dashboard first.';return}
+  const prices=[0,1,2].map(i=>Number($(g.prefix+'Price'+i).value));
+  if(prices.some(v=>!Number.isFinite(v)||v<0)){ $(g.msg).textContent='Enter valid prices (0 or higher).';return}
+  const btn=$(g.save);btn.disabled=true;$(g.msg).textContent='Saving…';
+  const payload={version:1,prices};
+  const {error}=await db.from('loxas_businesses').update({price_label:JSON.stringify(payload),updated_at:new Date().toISOString()}).eq('id',row.id);
+  btn.disabled=false;
+  if(error){$(g.msg).textContent='Save failed: '+error.message;return}
+  row.price_label=JSON.stringify(payload);$(g.msg).textContent='Saved. Public package prices are updated.';
+ }
+ groups.forEach(g=>$(g.save).addEventListener('click',()=>save(g)));
+ const originalShowDashboard=showDashboard;
+ showDashboard=async function(){await originalShowDashboard();await load()};
+})();
+</script>
+
 </body></html>
