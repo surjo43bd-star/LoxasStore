@@ -79,10 +79,10 @@ body{background:var(--lx-paper);color:var(--lx-ink)}
  .business-links{gap:10px 14px}
  .business-links a{font-size:9px}
 }
-</style>
+.thumb-preview{width:min(88%,560px);aspect-ratio:16/9;border:1px solid #d9b875;border-radius:12px;background:radial-gradient(circle at 78% 22%,#29a9c977,transparent 34%),linear-gradient(135deg,#123b62,#176b91 52%,#111e35);box-shadow:0 24px 55px #07111f66;padding:clamp(18px,4vw,38px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}.thumb-preview:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff20 50%,transparent 68%);pointer-events:none}.thumb-preview span,.thumb-preview small{font-size:9px;letter-spacing:2px;font-weight:900;color:#f2d28f;position:relative;z-index:1}.thumb-preview strong{font:900 clamp(28px,5vw,54px)/.98 Georgia,serif;position:relative;z-index:1;text-shadow:0 4px 18px #0008}.thumb-preview em{font-style:normal;color:#ffd36e}.thumb-preview small{color:#d9eaff}</style>
 </head>
 <body>
-<nav class="top"><a class="logo" href="./"><img src="loxas-logo.svg?v=3" alt="LOXAS"><span>LOXAS STORE</span></a><div class="business-links"><a href="./">HOME</a><a href="comics/">SUKAMI COMICS</a><a href="websites/">WEBSITE MAKING</a><a href="websites/#services">WEBSITE PACKAGES</a><a href="business.html?slug=video-editing">VIDEO EDITING</a><a href="business.html?slug=design-studio">DESIGN CREATION</a><a href="business.html?slug=custom-merchandise">MADE TO BE YOURS</a></div></nav>
+<nav class="top"><a class="logo" href="./"><img src="loxas-logo.svg?v=3" alt="LOXAS"><span>LOXAS STORE</span></a><div class="business-links"><a href="./">HOME</a><a href="comics/">SUKAMI COMICS</a><a href="websites/">WEBSITE MAKING</a><a href="websites/#services">WEBSITE PACKAGES</a><a href="business.html?slug=video-editing">VIDEO EDITING</a><a href="business.html?slug=design-studio">DESIGN CREATION</a><a href="business.html?slug=thumbnail-creation">THUMBNAIL CREATION</a></div></nav>
 <main class="wrap">
 <section class="hero"><div class="visual" id="visual"><div class="symbol" id="symbol">LOXAS</div></div><div class="copy"><div class="eyebrow" id="category">LOXAS BUSINESS</div><h1 id="name">Explore LOXAS</h1><p id="tagline">A new idea from LOXAS.</p><p id="description">Discover our creative services.</p><div class="price" id="price">Starting prices shown below</div></div></section>
 <section class="section" id="packagesSection"><div class="section-head"><span>CHOOSE YOUR SERVICE</span><h2>Clear Packages. Creative Results.</h2><p>Select a starting package to add it to your request.</p></div><div class="packages" id="packages"></div></section>
@@ -97,23 +97,23 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const catalog={
  'video-editing':{packages:[['Short Video Edit',500,'One edited vertical video up to 60 seconds.'],['Creator Video',1200,'A polished YouTube or social video up to 5 minutes.'],['Extended Edit',2500,'Longer edit up to 10 minutes with titles and basic audio cleanup.']],notes:['Client supplies original footage and required assets.','Advanced motion graphics or subtitles may cost extra.','One reasonable revision is included in starting packages.']},
  'design-studio':{packages:[['Social Media Design',300,'One post or thumbnail in one size.'],['Poster or Banner',500,'One promotional poster or web banner.'],['Logo Starter',1500,'A simple logo concept with final export files.']],notes:['Please provide text, preferred colours and references.','Extra sizes, source files and additional revisions may cost extra.','Brand identity packages are quoted separately.']},
- 'custom-merchandise':{packages:[['Sticker Concept',100,'Starting design price for one simple sticker concept.'],['Poster Design',250,'Starting design price for one poster.'],['Notebook Concept',350,'Starting design price for one notebook cover concept.']],notes:['These are design starting prices, not confirmed printed-product totals.','Printing, materials, quantity and delivery are quoted separately.','Production starts only after details and final cost are confirmed.']}
+ 'thumbnail-creation':{packages:[['Basic Thumbnail',300,'One clean custom thumbnail design in 16:9 format.'],['YouTube Thumbnail',500,'A polished YouTube thumbnail with strong title layout and visual focus.'],['Premium Thumbnail',800,'A detailed thumbnail concept with advanced composition and finishing.']],notes:['Please provide your video topic, title or key text and preferred style.','Share reference images or links and any brand colours or logo you want included.','Starting prices cover one thumbnail design; extra sizes or major revisions may cost extra.']}
 };
 async function load(){
  if(!slug){$('name').textContent='Business not found';return}
  const {data,error}=await db.from('loxas_businesses').select('*').eq('slug',slug).eq('active',true).maybeSingle();
  if(error||!data){$('name').textContent='This business is currently unavailable';$('description').textContent='Please return to LOXAS Store to explore other platforms.';$('form').style.display='none';return}
  business=data;document.title=data.name+' | LOXAS STORE';
- if(slug==='custom-merchandise'){
-  $('tagline').textContent='Sticker, Poster & Notebook Design';
-  $('description').textContent='Turn your ideas into custom sticker designs, promotional posters and notebook cover designs. Choose a design package, share your idea and references, and request your project.';
+ if(slug==='thumbnail-creation'){
+  $('tagline').textContent='YouTube & Social Media Thumbnail Design';
+  $('description').textContent='Get custom 16:9 thumbnails for YouTube videos and social content. Choose a package, share your topic, title, style and references, and request your thumbnail.';
   $('aboutTitle').textContent='What can you create here?';
-  $('about').textContent='Made to Be Yours is LOXAS’s custom design service for stickers, posters and notebook covers. You send your idea; LOXAS prepares the design concept for your approval.';
+  $('about').textContent='LOXAS Thumbnail Creation designs custom thumbnails for videos and social media. Share your topic, key text, preferred look and references; we create a thumbnail concept for your content.';
  }
 $('category').textContent=data.category||'LOXAS BUSINESS';$('name').textContent=data.name;$('tagline').textContent=data.tagline||'';$('description').textContent=data.description||'';$('about').textContent=data.description||'';
  let priceConfig=null;try{priceConfig=JSON.parse(data.price_label||'')}catch(e){}
  $('price').textContent=priceConfig&&Array.isArray(priceConfig.prices)&&priceConfig.prices.length?'Packages from ৳'+Math.min(...priceConfig.prices.map(Number).filter(Number.isFinite)).toLocaleString('en-BD')+'+':(data.price_label||'Starting prices shown below');
- if(data.image_url){const img=document.createElement('img');img.src=data.image_url;img.alt=data.name;$('visual').replaceChildren(img)}else $('symbol').textContent=data.name.split(' ').slice(-1)[0].toUpperCase();
+ if(slug==='thumbnail-creation'){$('visual').innerHTML='<div class="thumb-preview"><span>LOXAS THUMBNAIL STUDIO</span><strong>MAKE THEM<br><em>CLICK.</em></strong><small>YOUTUBE • 16:9 • HD</small></div>'}else if(data.image_url){const img=document.createElement('img');img.src=data.image_url;img.alt=data.name;$('visual').replaceChildren(img)}else $('symbol').textContent=data.name.split(' ').slice(-1)[0].toUpperCase();
  const config=catalog[slug]||{packages:[],notes:['Submit your idea and we will confirm availability and pricing.']};if(priceConfig&&Array.isArray(priceConfig.prices)){config.packages.forEach((p,i)=>{const n=Number(priceConfig.prices[i]);if(Number.isFinite(n)&&n>=0)p[1]=n})}
  $('serviceNotes').innerHTML=config.notes.map(x=>'<li>'+esc(x)+'</li>').join('');
  const packageRoot=$('packages'),choice=$('packageChoice');
