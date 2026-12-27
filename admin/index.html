@@ -323,7 +323,7 @@ function packageAmount(o){const m=String(o.budget||'').match(/৳\s*([\d,]+)/);r
 function updatePlatformSummaries(){
  const ids=['3677a29a-02dc-48ea-bd0c-bedaa8ab291e','5ab7b08c-80d7-4ff0-b575-2d4ea1cdccbc','1a572c8e-26be-4967-89a3-fb140ad900af'];
  const today=new Date().toLocaleDateString('en-CA');
- ids.forEach((id,i)=>{const rows=platformOrders.filter(o=>o.business_id===id&&o.status!=='Cancelled'),value=rows.reduce((n,o)=>n+packageAmount(o),0),paid=rows.filter(o=>o.is_paid).reduce((n,o)=>n+packageAmount(o),0),advance=rows.reduce((n,o)=>n+Number(o.advance_amount||0),0),todayValue=rows.filter(o=>new Date(o.created_at).toLocaleDateString('en-CA')===today).reduce((n,o)=>n+packageAmount(o),0);
+ ids.forEach((id,i)=>{const rows=platformOrders.filter(o=>o.business_id===id&&o.status!=='Cancelled'),value=rows.reduce((n,o)=>n+packageAmount(o),0),paid=rows.filter(o=>o.is_paid).reduce((n,o)=>n+Math.max(0,packageAmount(o)-Number(o.advance_amount||0)),0),advance=rows.reduce((n,o)=>n+Number(o.advance_amount||0),0),todayValue=rows.filter(o=>new Date(o.created_at).toLocaleDateString('en-CA')===today).reduce((n,o)=>n+packageAmount(o),0);
  el('platformCount'+i).textContent=rows.length;el('platformNew'+i).textContent=rows.filter(o=>!o.status||o.status==='New').length;el('platformValue'+i).textContent=money(value);el('platformToday'+i).textContent=money(todayValue);el('platformPaid'+i).textContent=money(paid);el('platformAdvance'+i).textContent=money(advance);
  });
 }
