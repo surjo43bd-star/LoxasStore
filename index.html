@@ -170,6 +170,72 @@ body.lx-launching #lxLaunchBar{display:none!important}#lxCongratulations{positio
 @media(max-width:900px){.links{gap:12px}}
 @media(max-width:600px){.links{gap:14px}.links a{font-size:9px}}
 
+
+/* FINAL HOMEPAGE PLATFORM CARD BACKGROUND FIX */
+.hero-business-card.digital-card,
+.hero-business-card.creative-card,
+.hero-business-card.merch-card{
+  background:#f8fafc!important;
+  color:#17243a!important;
+  border:1px solid #dce3eb!important;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(24,39,58,.10)!important;
+}
+.hero-business-card.digital-card:before,
+.hero-business-card.creative-card:before,
+.hero-business-card.merch-card:before{display:none!important;content:none!important}
+.hero-business-card.digital-card .business-art,
+.hero-business-card.creative-card .business-art,
+.hero-business-card.merch-card .business-art{
+  height:190px;
+  border-radius:10px;
+  background:#eaf2f5!important;
+  border:1px solid #e2e8f0!important;
+  overflow:hidden;
+}
+.hero-business-card.digital-card .business-art{background:#e6f2f0!important}
+.hero-business-card.creative-card .business-art{background:#eee9fa!important}
+.hero-business-card.merch-card .business-art{background:#f7eee5!important}
+.hero-business-card.digital-card .business-art img,
+.hero-business-card.creative-card .business-art img,
+.hero-business-card.merch-card .business-art img{
+  opacity:1!important;
+  filter:none!important;
+  object-fit:cover;
+}
+.hero-business-card.digital-card .business-art:after,
+.hero-business-card.creative-card .business-art:after,
+.hero-business-card.merch-card .business-art:after{display:none!important}
+.hero-business-card.digital-card .art-label,
+.hero-business-card.creative-card .art-label,
+.hero-business-card.merch-card .art-label{
+  top:10px;left:10px;padding:7px 9px;border-radius:5px;
+  background:rgba(255,255,255,.92);color:#25364b!important;
+  letter-spacing:1.5px;font-size:8px;
+}
+.hero-business-card.digital-card .business-copy h2,
+.hero-business-card.creative-card .business-copy h2,
+.hero-business-card.merch-card .business-copy h2{color:#17243a!important}
+.hero-business-card.digital-card .business-copy p,
+.hero-business-card.creative-card .business-copy p,
+.hero-business-card.merch-card .business-copy p{color:#5c6878!important}
+.hero-business-card.digital-card .business-copy h2 em,
+.hero-business-card.creative-card .business-copy h2 em,
+.hero-business-card.merch-card .business-copy h2 em{color:#98713c!important}
+.hero-business-card.digital-card .service-cta,
+.hero-business-card.creative-card .service-cta,
+.hero-business-card.merch-card .service-cta{
+  display:inline-block;background:#17283d!important;color:#f5d99e!important;
+  padding:12px 15px;border-radius:4px;
+}
+.hero-business-card.digital-card:hover,
+.hero-business-card.creative-card:hover,
+.hero-business-card.merch-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(24,39,58,.15)!important}
+@media(max-width:600px){
+ .hero-business-card.digital-card .business-art,
+ .hero-business-card.creative-card .business-art,
+ .hero-business-card.merch-card .business-art{height:175px}
+}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
