@@ -243,6 +243,19 @@ body:has(#dashboard:not(.hide)) #loxasTopbar{left:232px;right:0;width:auto}
  body:has(#dashboard:not(.hide)) .wrap{padding:74px 11px 96px}
  body:has(#dashboard:not(.hide)) .box{margin:12px 0;padding:16px}
 }
+
+/* Compact dashboard layout: reduce oversized spacing and analytics area */
+@media (min-width:901px){
+ .wrap{padding:82px 22px 38px}
+ .box{padding:18px;margin:12px 0}
+ #salesAnalytics .grid{gap:12px}
+ #salesAnalytics .grid>div>div{height:112px!important;padding:8px 3px!important}
+ #salesAnalytics .grid h3{margin:0 0 8px;font-size:13px}
+ .lx-panel{padding:16px}
+ #lxOverviewPanels{gap:12px;margin:12px 0}
+ #lxOverviewKpis{gap:11px;margin-bottom:14px}
+ .lx-kpi{padding:15px}
+}
 </style></head><body>
 <main class="wrap"><header class="head"><div><h1>LOXAS STORE <span>· ADMIN DASHBOARD</span></h1><p class="muted">Store control centre · Secure online management</p></div><a class="btn soft" href="../">VIEW STORE ↗</a></header>
 <section id="loginBox" class="box login"><h2>Admin Login</h2><p class="muted">Sign in with the administrator account assigned to this store.</p><div class="field"><label>ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@example.com"></div><div class="field"><label for="password">PASSWORD</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Your password"><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><button class="btn gold" id="loginBtn" type="button">SIGN IN</button> <button class="btn soft" type="button" id="forgotPasswordBtn">FORGOT PASSWORD?</button><p class="muted" id="loginMsg"></p><div id="recoveryBox" class="hide"><h3>Set a New Password</h3><p class="muted">Enter a new password after opening the secure recovery link sent to your email.</p><div class="field"><label for="newPassword">NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div><div class="field"><label for="confirmNewPassword">CONFIRM NEW PASSWORD</label><input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter it again"></div><button class="btn gold" type="button" id="saveNewPassword">UPDATE PASSWORD</button></div></section>
