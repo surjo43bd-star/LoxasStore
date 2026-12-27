@@ -1129,7 +1129,26 @@ function printPackingSlip(o){
  const w=window.open('','_blank','width=760,height=900');
  if(!w){alert('Please allow pop-ups to print the packing slip.');return}
  const safe=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- const html='<!doctype html><html><head><title>Packing Slip</title><style>body{font:15px Arial;padding:36px;color:#172033}h1{margin:0 0 6px}small{color:#667085}.line{border-top:1px solid #ddd;margin:22px 0}.row{display:flex;justify-content:space-between;padding:8px 0}.address{padding:14px;background:#f4f6f8;border-radius:8px;white-space:pre-wrap}</style></head><body><h1>LOXAS STORE</h1><small>COMIC ORDER PACKING SLIP</small><div class="line"></div><div class="row"><b>Order Number</b><span>'+safe(o.order_code)+'</span></div><div class="row"><b>Order Date</b><span>'+safe(new Date(o.created_at).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'}))+'</span></div><div class="line"></div><h3>Delivery Details</h3><p><b>'+safe(o.customer_name)+'</b><br>'+safe(o.phone)+'</p><div class="address">'+safe(o.address)+'</div><div class="line"></div><h3>Items</h3><div class="row"><span>'+safe(o.comic_title)+'</span><b>Qty: '+safe(o.quantity)+'</b></div><div class="row"><span>Total</span><b>'+safe(money(o.total))+'</b></div><p><small>Status: '+safe(o.status)+'</small></p><div class="line"></div><p>Thank you for choosing LOXAS STORE.</p></body></html>';
+ const html='<!doctype html><html><head><title>Packing Slip</title><style>body{font:15px Arial;padding:36px;color:#172033}h1{margin:0 0 6px}small{color:#667085}.line{border-top:1px solid #ddd;margin:22px 0}.row{display:flex;justify-content:space-between;padding:8px 0}.address{padding:14px;background:#f4f6f8;border-radius:8px;white-space:pre-wrap}
+/* LOXAS dashboard alignment correction */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body:has(#dashboard:not(.hide)) .wrap{box-sizing:border-box;width:calc(100% - 232px);max-width:none;margin:0 0 0 232px;padding:92px clamp(18px,2.2vw,34px) 56px;transform:none}
+body:has(#dashboard:not(.hide)) #dashboard{width:100%;max-width:1500px;margin:0 auto}
+body:has(#dashboard:not(.hide)) #loxasTopbar{left:232px;right:0;width:auto}
+#loxasSidebar{width:232px;box-sizing:border-box}
+#loxasTopbar{box-sizing:border-box}
+.box,.total-panel,.summary-block,.lx-panel{min-width:0;max-width:100%}
+.scroll{width:100%;max-width:100%;overflow-x:auto}
+@media(max-width:900px){
+ body:has(#dashboard:not(.hide)) .wrap{width:100%;max-width:100%;margin:0;padding:82px 18px 100px}
+ body:has(#dashboard:not(.hide)) #loxasTopbar{left:0;width:100%}
+ #loxasSidebar{display:none!important}
+}
+@media(max-width:600px){
+ body:has(#dashboard:not(.hide)) .wrap{padding:74px 11px 96px}
+ body:has(#dashboard:not(.hide)) .box{margin:12px 0;padding:16px}
+}
+</style></head><body><h1>LOXAS STORE</h1><small>COMIC ORDER PACKING SLIP</small><div class="line"></div><div class="row"><b>Order Number</b><span>'+safe(o.order_code)+'</span></div><div class="row"><b>Order Date</b><span>'+safe(new Date(o.created_at).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'}))+'</span></div><div class="line"></div><h3>Delivery Details</h3><p><b>'+safe(o.customer_name)+'</b><br>'+safe(o.phone)+'</p><div class="address">'+safe(o.address)+'</div><div class="line"></div><h3>Items</h3><div class="row"><span>'+safe(o.comic_title)+'</span><b>Qty: '+safe(o.quantity)+'</b></div><div class="row"><span>Total</span><b>'+safe(money(o.total))+'</b></div><p><small>Status: '+safe(o.status)+'</small></p><div class="line"></div><p>Thank you for choosing LOXAS STORE.</p></body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),300)
 }
 async function editOrder(o){const name=prompt('Customer name:',o.customer_name);if(name===null)return;const phone=prompt('Mobile number:',o.phone);if(phone===null)return;const address=prompt('Delivery address:',o.address);if(address===null)return;const q=Number(prompt('Quantity:',o.quantity));if(!Number.isInteger(q)||q<1||q>999){alert('Invalid quantity');return}const total=q*Number(o.unit_price)+Number(o.delivery_fee);const {error}=await db.from('sukami_orders').update({customer_name:name.trim(),phone:phone.trim(),address:address.trim(),quantity:q,total}).eq('id',o.id);if(error)alert(error.message);await loadOrders()}
