@@ -336,7 +336,7 @@ function renderPlatformOrders(g){
  root.innerHTML='';
  if(!list.length){root.innerHTML='<tr><td colspan="8" class="muted">No requests received yet.</td></tr>';return}
  list.forEach(o=>{
-  const tr=document.createElement('tr');
+  const tr=document.createElement('tr');if(recentPlatformOrderIds.has(o.id))tr.classList.add('new-order-highlight');
   [o.customer_name,o.contact,o.requirements,o.budget||'—',new Date(o.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.append(td)});
   const st=document.createElement('td'),sel=document.createElement('select');sel.className='status';
   ['New','Contacted','In Progress','Completed','Cancelled'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;sel.append(op)});
