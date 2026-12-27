@@ -412,7 +412,44 @@ async function deleteOrder(id){if(!confirm('Permanently delete this order?'))ret
 async function deleteAllComicOrders(){if(!orders.length){alert('There are no comic orders to delete.');return}if(!confirm('PERMANENTLY DELETE ALL '+orders.length+' COMIC ORDERS? This cannot be undone. Export CSV first if you need a backup.'))return;const typed=prompt('Type DELETE COMIC ORDERS to confirm:');if(typed!=='DELETE COMIC ORDERS'){alert('Deletion cancelled.');return}const {error}=await db.from('sukami_orders').delete().not('id','is',null);if(error){alert('Could not delete comic orders: '+error.message);return}recentComicOrderIds.clear();await loadOrders();alert('All comic orders have been deleted.')}
 async function deleteAllServiceOrders(){if(!serviceOrders.length){alert('There are no website orders to delete.');return}if(!confirm('PERMANENTLY DELETE ALL '+serviceOrders.length+' WEBSITE ORDERS? This cannot be undone.'))return;const typed=prompt('Type DELETE WEBSITE ORDERS to confirm:');if(typed!=='DELETE WEBSITE ORDERS'){alert('Deletion cancelled.');return}const {error}=await db.from('loxas_service_orders').delete().not('id','is',null);if(error){alert('Could not delete website orders: '+error.message);return}recentServiceOrderIds.clear();await loadServiceOrders();alert('All website orders have been deleted.')}
 function exportCsv(){if(!orders.length){alert('No orders yet');return}const keys=['order_code','created_at','customer_name','phone','address','comic_title','quantity','unit_price','delivery_fee','total','status'];const csv=[keys.join(','),...orders.map(o=>keys.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='sukami-orders.csv';a.click();URL.revokeObjectURL(u)}
-function playChaChing(){if(!soundEnabled)return;try{orderAudio.pause();orderAudio.currentTime=1.22;orderAudio.play().catch(e=>console.warn('Order sound playback blocked',e))}catch(e){console.warn('Order sound unavailable',e)}}function enableOrderSound(){try{orderAudio.pause();orderAudio.currentTime=1.22;orderAudio.play().then(()=>{soundEnabled=true;el('soundOn').textContent='SOUND ON ✓';el('soundOn').classList.add('gold')}).catch(()=>{soundEnabled=false;el('soundOn').textContent='CLICK TO ENABLE SOUND';alert('Sound could not play. Check browser audio settings and click SOUND OFF again.')})}catch(e){el('soundOn').textContent='CLICK TO ENABLE SOUND'}}orderAudio.addEventListener('timeupdate',()=>{if(orderAudio.currentTime>=2.22){orderAudio.pause();orderAudio.currentTime=2.22}});function subscribeToLiveOrders(){if(liveChannel)return;liveChannel=db.channel('loxas-admin-live-orders').on('postgres_changes',{event:'INSERT',schema:'public',table:'sukami_orders'},payload=>{const row=payload.new;if(!row||!row.id||knownComicOrderIds.has(row.id))return;knownComicOrderIds.add(row.id);recentComicOrderIds.add(row.id);playChaChing();loadOrders();setTimeout(()=>{recentComicOrderIds.delete(row.id);renderOrders()},15000)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'loxas_service_orders'},payload=>{const row=payload.new;if(!row||!row.id||knownServiceOrderIds.has(row.id))return;knownServiceOrderIds.add(row.id);recentServiceOrderIds.add(row.id);playChaChing();loadServiceOrders();setTimeout(()=>{recentServiceOrderIds.delete(row.id);renderServiceOrders()},15000)}).on('postgres_changes',{event:'*',schema:'public',table:'loxas_business_orders'},payload=>{const row=payload.new||payload.old;if(payload.eventType==='INSERT'&&row&&row.id&&!knownPlatformOrderIds.has(row.id)){knownPlatformOrderIds.add(row.id);if(businessOrderGroups.some(g=>g.id===row.business_id)){recentPlatformOrderIds.add(row.id);playChaChing();setTimeout(()=>{recentPlatformOrderIds.delete(row.id);businessOrderGroups.forEach(renderPlatformOrders)},15000)}}loadPlatformOrders()}).subscribe()}async function loadSupabaseLibrary(){if(window.supabase&&window.supabase.createClient)return;const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];await new Promise((resolve,reject)=>{let i=0;const next=()=>{if(i>=sources.length){reject(new Error('Supabase sign-in library could not load. Check your internet connection and refresh.'));return}const s=document.createElement('script');s.src=sources[i++];s.onload=()=>window.supabase&&window.supabase.createClient?resolve():next();s.onerror=next;document.head.appendChild(s)};next()})}
+function playChaChing(){if(!soundEnabled)return;try{orderAudio.pause();orderAudio.currentTime=1.22;orderAudio.play().catch(e=>console.warn('Order sound playback blocked',e))}catch(e){console.warn('Order sound unavailable',e)}}function enableOrderSound(){try{orderAudio.pause();orderAudio.currentTime=1.22;orderAudio.play().then(()=>{soundEnabled=true;el('soundOn').textContent='SOUND ON ✓';el('soundOn').classList.add('gold')}).catch(()=>{soundEnabled=false;el('soundOn').textContent='CLICK TO ENABLE SOUND';alert('Sound could not play. Check browser audio settings and click SOUND OFF again.')})}catch(e){el('soundOn').textContent='CLICK TO ENABLE SOUND'}}orderAudio.addEventListener('timeupdate',()=>{if(orderAudio.currentTime>=2.22){orderAudio.pause();orderAudio.currentTime=2.22}});let liveReconnectTimer=null;
+function subscribeToLiveOrders(){
+ if(!db||liveChannel)return;
+ const channel=db.channel('loxas-admin-live-orders')
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'sukami_orders'},payload=>{
+  const row=payload.new;if(!row||!row.id||knownComicOrderIds.has(row.id))return;
+  knownComicOrderIds.add(row.id);recentComicOrderIds.add(row.id);playChaChing();
+  loadOrders();setTimeout(()=>{recentComicOrderIds.delete(row.id);renderOrders()},15000);
+ })
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'loxas_service_orders'},payload=>{
+  const row=payload.new;if(!row||!row.id||knownServiceOrderIds.has(row.id))return;
+  knownServiceOrderIds.add(row.id);recentServiceOrderIds.add(row.id);playChaChing();
+  loadServiceOrders();setTimeout(()=>{recentServiceOrderIds.delete(row.id);renderServiceOrders()},15000);
+ })
+ .on('postgres_changes',{event:'*',schema:'public',table:'loxas_business_orders'},payload=>{
+  const row=payload.new||payload.old;
+  if(payload.eventType==='INSERT'&&row&&row.id&&!knownPlatformOrderIds.has(row.id)){
+   knownPlatformOrderIds.add(row.id);
+   if(businessOrderGroups.some(g=>g.id===row.business_id)){
+    recentPlatformOrderIds.add(row.id);playChaChing();
+    setTimeout(()=>{recentPlatformOrderIds.delete(row.id);businessOrderGroups.forEach(renderPlatformOrders)},15000);
+   }
+  }
+  loadPlatformOrders();
+ })
+ .subscribe((status,error)=>{
+  console.info('[LOXAS live orders]',status,error||'');
+  if(status==='SUBSCRIBED'){pollLiveOrders();return}
+  if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+   if(liveChannel===channel)liveChannel=null;
+   if(liveReconnectTimer)clearTimeout(liveReconnectTimer);
+   liveReconnectTimer=setTimeout(()=>{if(db&&!liveChannel)subscribeToLiveOrders()},5000);
+   pollLiveOrders();
+  }
+ });
+ liveChannel=channel;
+}
+async function loadSupabaseLibrary(){if(window.supabase&&window.supabase.createClient)return;const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];await new Promise((resolve,reject)=>{let i=0;const next=()=>{if(i>=sources.length){reject(new Error('Supabase sign-in library could not load. Check your internet connection and refresh.'));return}const s=document.createElement('script');s.src=sources[i++];s.onload=()=>window.supabase&&window.supabase.createClient?resolve():next();s.onerror=next;document.head.appendChild(s)};next()})}
 const togglePassword=el('togglePassword');togglePassword.addEventListener('click',()=>{const input=el('password'),show=input.type==='password';input.type=show?'text':'password';togglePassword.textContent=show?'HIDE':'SHOW';togglePassword.setAttribute('aria-label',show?'Hide password':'Show password');togglePassword.setAttribute('aria-pressed',String(show));input.focus()});
 el('loginBtn').addEventListener('click',login);el('forgotPasswordBtn').addEventListener('click',requestPasswordReset);el('saveNewPassword').addEventListener('click',saveRecoveredPassword);
 el('email').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
