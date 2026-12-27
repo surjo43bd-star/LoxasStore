@@ -311,7 +311,25 @@ async function login(){const b=el('loginBtn');b.disabled=true;el('loginMsg').tex
 
 async function requestPasswordReset(){const b=el('forgotPasswordBtn');b.disabled=true;el('loginMsg').textContent='Sending password reset email…';try{await ensureDb();const email=el('email').value.trim();if(!email)throw new Error('Enter your admin email first.');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://surjo43bd-star.github.io/LoxasStore/admin/'});if(error)throw error;el('loginMsg').textContent='If this email belongs to an account, a password reset link has been sent. Check Inbox and Spam.'}catch(e){el('loginMsg').textContent='Password reset error: '+(e.message||String(e))}finally{b.disabled=false}}
 async function saveRecoveredPassword(){const p=el('newPassword').value,c=el('confirmNewPassword').value;if(p.length<8){el('loginMsg').textContent='Use at least 8 characters for the new password.';return}if(p!==c){el('loginMsg').textContent='The passwords do not match.';return}const b=el('saveNewPassword');b.disabled=true;try{const {error}=await db.auth.updateUser({password:p});if(error)throw error;await db.auth.signOut();el('recoveryBox').classList.add('hide');el('loginMsg').textContent='Password updated successfully. Sign in with your new password.';el('password').value='';history.replaceState(null,'',location.pathname)}catch(e){el('loginMsg').textContent='Password update error: '+(e.message||String(e))}finally{b.disabled=false}}
-async function showDashboard(){el('loginBox').classList.add('hide');el('dashboard').classList.remove('hide');await refresh();orders.forEach(o=>knownComicOrderIds.add(o.id));serviceOrders.forEach(o=>knownServiceOrderIds.add(o.id));platformOrders.forEach(o=>knownPlatformOrderIds.add(o.id));subscribeToLiveOrders()}
+let livePollTimer=null,livePollBusy=false;
+async function pollLiveOrders(){
+ if(livePollBusy||document.visibilityState==='hidden'||!db)return;
+ livePollBusy=true;
+ try{
+  await Promise.all([loadOrders(),loadServiceOrders(),loadPlatformOrders()]);
+  let comicNew=false,serviceNew=false,platformNew=false;
+  orders.forEach(o=>{if(!knownComicOrderIds.has(o.id)){knownComicOrderIds.add(o.id);recentComicOrderIds.add(o.id);comicNew=true}});
+  serviceOrders.forEach(o=>{if(!knownServiceOrderIds.has(o.id)){knownServiceOrderIds.add(o.id);recentServiceOrderIds.add(o.id);serviceNew=true}});
+  platformOrders.forEach(o=>{if(!knownPlatformOrderIds.has(o.id)){knownPlatformOrderIds.add(o.id);recentPlatformOrderIds.add(o.id);platformNew=true}});
+  if(comicNew||serviceNew||platformNew){playChaChing();renderOrders();renderServiceOrders();businessOrderGroups.forEach(renderPlatformOrders)}
+  if(comicNew)setTimeout(()=>{orders.forEach(o=>recentComicOrderIds.delete(o.id));renderOrders()},15000);
+  if(serviceNew)setTimeout(()=>{serviceOrders.forEach(o=>recentServiceOrderIds.delete(o.id));renderServiceOrders()},15000);
+  if(platformNew)setTimeout(()=>{platformOrders.forEach(o=>recentPlatformOrderIds.delete(o.id));businessOrderGroups.forEach(renderPlatformOrders)},15000);
+ }catch(e){console.warn('Live order sync failed:',e)}
+ finally{livePollBusy=false}
+}
+function startLiveOrderFallback(){if(livePollTimer)clearInterval(livePollTimer);livePollTimer=setInterval(pollLiveOrders,7000)}
+async function showDashboard(){el('loginBox').classList.add('hide');el('dashboard').classList.remove('hide');await refresh();orders.forEach(o=>knownComicOrderIds.add(o.id));serviceOrders.forEach(o=>knownServiceOrderIds.add(o.id));platformOrders.forEach(o=>knownPlatformOrderIds.add(o.id));subscribeToLiveOrders();startLiveOrderFallback()}
 
 const businessOrderGroups=[
  {id:'3677a29a-02dc-48ea-bd0c-bedaa8ab291e',slug:'digital',rows:'digitalOrdersRows',search:'digitalOrdersSearch',section:'digitalGoodsOrders'},
