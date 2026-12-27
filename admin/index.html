@@ -316,7 +316,7 @@ const businessOrderGroups=[
  {id:'1a572c8e-26be-4967-89a3-fb140ad900af',slug:'merch',rows:'merchOrdersRows',search:'merchOrdersSearch',section:'merchandiseOrders'}
 ];
 let platformOrders=[];
-function packageAmount(o){const m=String(o.budget||'').match(/৳\\s*([\\d,]+)/);return m?Number(m[1].replace(/,/g,''))||0:0}
+function packageAmount(o){const m=String(o.budget||'').match(/৳\s*([\d,]+)/);return m?Number(m[1].replace(/,/g,''))||0:0}
 function updatePlatformSummaries(){
  const ids=['3677a29a-02dc-48ea-bd0c-bedaa8ab291e','5ab7b08c-80d7-4ff0-b575-2d4ea1cdccbc','1a572c8e-26be-4967-89a3-fb140ad900af'];
  const today=new Date().toLocaleDateString('en-CA');
