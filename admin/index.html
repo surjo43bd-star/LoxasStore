@@ -460,10 +460,12 @@ initialize();
   '<div class="lx-detail"><small>DELIVERY ADDRESS</small><strong id="lxDrawerAddress">'+safe(o.address)+'</strong></div>'+
   '<div class="lx-detail"><small>COMIC / QUANTITY</small><strong>'+safe(o.comic_title)+' · '+safe(o.quantity)+'</strong></div>'+
   '<div class="lx-detail"><small>TOTAL</small><strong>৳'+Number(o.total||0).toLocaleString('en-BD')+'</strong></div>'+
+  '<div class="field"><label>PAYMENT</label><label class="toggle"><input id="lxDrawerPaid" type="checkbox"> Paid</label></div>'+
   '<div class="lx-detail"><small>ORDER TIME</small><strong>'+safe(o.created_at?new Date(o.created_at).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'}):'')+'</strong></div>'+
   '<div class="field"><label>ORDER STATUS</label><select id="lxDrawerStatus" class="status"><option>New</option><option>Confirmed</option><option>Pre-order</option><option>Delivered</option><option>Cancelled</option></select></div>'+
   '<div class="lx-drawer-actions"><a class="btn gold" id="lxCallCustomer">CALL CUSTOMER</a><button class="btn soft" id="lxCopyAddress">COPY ADDRESS</button><button class="btn soft" id="lxPrintSlip">PACKING SLIP</button><button class="btn danger" id="lxDeleteOrder">DELETE ORDER</button></div>';
   $('lxDrawerStatus').value=o.status||'New';$('lxCloseDrawer').onclick=closeDrawer;
+  $('lxDrawerPaid').checked=!!o.is_paid;$('lxDrawerPaid').onchange=async e=>{const {error}=await db.from('sukami_orders').update({is_paid:e.target.checked}).eq('id',o.id);if(error){alert('Payment update failed: '+error.message);e.target.checked=!e.target.checked;return}await loadOrders()};
   $('lxCallCustomer').href='tel:'+String(o.phone||'').replace(/[^0-9+]/g,'');
   $('lxCopyAddress').onclick=async()=>{try{await navigator.clipboard.writeText(String(o.address||''));$('lxCopyAddress').textContent='COPIED ✓'}catch(e){alert('Could not copy automatically. Please select and copy the address.')}};
   $('lxPrintSlip').onclick=()=>printPackingSlip(o);$('lxDeleteOrder').onclick=()=>deleteOrder(o.id);
