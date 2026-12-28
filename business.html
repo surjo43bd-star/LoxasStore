@@ -155,6 +155,73 @@ body.game-development-page{background:#080f25!important;background-image:radial-
 .video-editing-page .package,.game-development-page .package,.thumbnail-creation-page .package{border-radius:16px}
 .video-editing-page .details .panel,.game-development-page .details .panel,.thumbnail-creation-page .details .panel{border-radius:16px}
 
+
+
+/* Final fix: make studio names readable and give Game Development a genuinely new background */
+.video-editing-page #category,
+.thumbnail-creation-page #category{
+ display:inline-block!important;
+ max-width:100%;
+ padding:10px 14px!important;
+ border-radius:8px!important;
+ background:linear-gradient(110deg,#281719,#56302b)!important;
+ border:1px solid #f0bd83!important;
+ color:#fff1d9!important;
+ font-size:clamp(11px,1.1vw,13px)!important;
+ font-weight:900!important;
+ letter-spacing:1.5px!important;
+ line-height:1.5!important;
+ text-shadow:0 2px 8px #000!important;
+ box-shadow:0 8px 24px #0005!important;
+}
+.video-editing-page .copy h1,
+.thumbnail-creation-page .copy h1{
+ display:table!important;
+ max-width:100%;
+ padding:9px 14px!important;
+ border-radius:10px!important;
+ background:rgba(10,10,18,.72)!important;
+ border:1px solid rgba(255,255,255,.2)!important;
+ text-shadow:0 3px 16px #000!important;
+ overflow-wrap:anywhere;
+}
+.video-editing-page .copy h1{color:#ffe0b6!important}
+.thumbnail-creation-page #category{
+ background:linear-gradient(110deg,#351747,#164b58)!important;
+ border-color:#ffb6dc!important;
+ color:#fff!important;
+}
+.thumbnail-creation-page .copy h1{
+ background:linear-gradient(110deg,rgba(39,15,56,.94),rgba(13,47,59,.94))!important;
+ border-color:#ffb6dc88!important;
+ color:#fff!important;
+}
+.video-editing-page .copy p,.thumbnail-creation-page .copy p{
+ text-shadow:0 1px 5px #0008;
+}
+body.game-development-page{
+ background-color:#07101f!important;
+ background-image:
+  linear-gradient(115deg,rgba(4,12,28,.92) 0%,rgba(7,17,39,.82) 48%,rgba(13,13,42,.78) 100%),
+  url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=2200&q=90')!important;
+ background-position:center,center!important;
+ background-size:cover,cover!important;
+ background-attachment:fixed,fixed!important;
+}
+.game-development-page .hero{
+ background:linear-gradient(115deg,rgba(5,16,36,.94),rgba(12,24,55,.88) 55%,rgba(35,19,68,.88))!important;
+ border-color:#72d8ff!important;
+}
+.game-development-page .visual{
+ background:
+  linear-gradient(135deg,rgba(5,16,36,.48),rgba(28,16,66,.38)),
+  url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=85') center/cover!important;
+ border:1px solid #72d8ff99!important;
+}
+@media(max-width:760px){
+ body.game-development-page{background-attachment:scroll,scroll!important}
+}
+
 </style>
 </head>
 <body>
