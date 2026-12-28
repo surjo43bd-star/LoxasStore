@@ -81,8 +81,8 @@ body{background:var(--lx-paper);color:var(--lx-ink)}
 }
 .thumb-preview{width:min(88%,560px);aspect-ratio:16/9;border:1px solid #d9b875;border-radius:12px;background:radial-gradient(circle at 78% 22%,#29a9c977,transparent 34%),linear-gradient(135deg,#123b62,#176b91 52%,#111e35);box-shadow:0 24px 55px #07111f66;padding:clamp(18px,4vw,38px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}.thumb-preview:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff20 50%,transparent 68%);pointer-events:none}.thumb-preview span,.thumb-preview small{font-size:9px;letter-spacing:2px;font-weight:900;color:#f2d28f;position:relative;z-index:1}.thumb-preview strong{font:900 clamp(28px,5vw,54px)/.98 Georgia,serif;position:relative;z-index:1;text-shadow:0 4px 18px #0008}.thumb-preview em{font-style:normal;color:#ffd36e}.thumb-preview small{color:#d9eaff}
 /* Dedicated futuristic theme for the Game Development platform */
-body.game-development-page{background:#07101f;color:#edf6ff;background-image:radial-gradient(ellipse at 12% 8%,rgba(28,128,196,.24),transparent 38%),radial-gradient(ellipse at 88% 22%,rgba(111,67,190,.22),transparent 34%),linear-gradient(145deg,#07101f,#0b1830 55%,#080e1d)}
-.game-development-page .wrap{background:transparent}
+body.game-development-page{background:#07101f!important;background-image:radial-gradient(ellipse at 12% 8%,rgba(28,128,196,.24),transparent 38%),radial-gradient(ellipse at 88% 22%,rgba(111,67,190,.22),transparent 34%),linear-gradient(145deg,#07101f,#0b1830 55%,#080e1d)!important;color:#edf6ff}
+.game-development-page .wrap{background:transparent}.game-development-page .visual:after{content:'LOXAS GAME DEVELOPMENT';color:#d9efff}
 .game-development-page .hero{background:linear-gradient(125deg,rgba(9,27,51,.97),rgba(13,24,48,.96) 58%,rgba(32,22,62,.94));border:1px solid rgba(83,180,244,.42);box-shadow:0 25px 75px rgba(0,0,0,.34),0 0 42px rgba(34,153,224,.10);color:#f3f8ff}
 .game-development-page .copy h1,.game-development-page .section-head h2,.game-development-page .panel h2{color:#f4f8ff}
 .game-development-page .copy p,.game-development-page .section-head p,.game-development-page .panel p,.game-development-page .panel li{color:#b8c9df}
@@ -101,7 +101,7 @@ body.game-development-page{background:#07101f;color:#edf6ff;background-image:rad
 </style>
 </head>
 <body>
-<nav class="top"><a class="logo" href="./"><img src="loxas-logo.svg?v=3" alt="LOXAS"><span>LOXAS STORE</span></a><div class="business-links"><a href="./">HOME</a><a href="comics/">SUKAMI COMICS</a><a href="websites/">WEBSITE MAKING</a><a href="websites/#services">WEBSITE PACKAGES</a><a href="business.html?slug=video-editing">VIDEO EDITING</a><a href="business.html?slug=design-studio">DESIGN CREATION</a><a href="business.html?slug=thumbnail-creation">THUMBNAIL CREATION</a></div></nav>
+<nav class="top"><a class="logo" href="./"><img src="loxas-logo.svg?v=3" alt="LOXAS"><span>LOXAS STORE</span></a><div class="business-links"><a href="./">HOME</a><a href="comics/">SUKAMI COMICS</a><a href="websites/">WEBSITE MAKING</a><a href="websites/#services">WEBSITE PACKAGES</a><a href="business.html?slug=video-editing">VIDEO EDITING</a><a href="business.html?slug=design-studio">GAME DEVELOPMENT</a><a href="business.html?slug=thumbnail-creation">THUMBNAIL CREATION</a></div></nav>
 <main class="wrap">
 <section class="hero"><div class="visual" id="visual"><div class="symbol" id="symbol">LOXAS</div></div><div class="copy"><div class="eyebrow" id="category">LOXAS BUSINESS</div><h1 id="name">Explore LOXAS</h1><p id="tagline">A new idea from LOXAS.</p><p id="description">Discover our creative services.</p><div class="price" id="price">Starting prices shown below</div></div></section>
 <section class="section" id="packagesSection"><div class="section-head"><span>CHOOSE YOUR SERVICE</span><h2>Clear Packages. Creative Results.</h2><p>Select a starting package to add it to your request.</p></div><div class="packages" id="packages"></div></section>
@@ -111,6 +111,7 @@ body.game-development-page{background:#07101f;color:#edf6ff;background-image:rad
 <script>
 const SUPABASE_URL='https://cregysquzypjyplfzytp.supabase.co',SUPABASE_KEY='sb_publishable_MQGj5PXvLorUex5ziUGIlA_9et9Mt91';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),slug=new URLSearchParams(location.search).get('slug'),$=id=>document.getElementById(id);
+if(slug==='design-studio')document.body.classList.add('game-development-page');
 let business=null,chosenPackage=null;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const catalog={
