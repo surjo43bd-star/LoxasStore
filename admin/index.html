@@ -679,6 +679,8 @@ initialize();
  groups.forEach(g=>$(g.save).addEventListener('click',()=>save(g)));
  const originalShowDashboard=showDashboard;
  showDashboard=async function(){await originalShowDashboard();await load()};
+ /* Expose the final wrapped loader to the independent sign-in handler. */
+ window.showDashboard=showDashboard;
 })();
 </script>
 
