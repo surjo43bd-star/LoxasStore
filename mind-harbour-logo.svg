@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 170" role="img" aria-labelledby="title desc">
+<title id="title">Mind Harbour</title><desc id="desc">Mind Harbour technology and creativity logo</desc>
+<defs><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58e5ff"/><stop offset=".5" stop-color="#168cff"/><stop offset="1" stop-color="#2449d8"/></linearGradient><linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c8e4ff"/></linearGradient></defs>
+<g transform="translate(10 9)"><path d="M12 111 35 37 62 37 84 75 107 37 135 37 158 111 128 111 115 69 84 108 53 69 40 111Z" fill="url(#white)"/><path d="M101 121 139 18 169 18 143 121Z" fill="url(#blue)"/><path d="M4 115C39 148 131 148 180 40" fill="none" stroke="url(#blue)" stroke-width="8" stroke-linecap="round"/><path d="m171 13 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#55dfff"/></g>
+<path d="M202 22V148" stroke="#3d8dca" stroke-opacity=".55" stroke-width="2"/>
+<text x="230" y="77" fill="url(#white)" font-family="Arial,sans-serif" font-size="57" font-weight="800" letter-spacing="-2">Mind</text>
+<text x="230" y="130" fill="url(#blue)" font-family="Arial,sans-serif" font-size="57" font-weight="800" letter-spacing="-2">Harbour</text>
+<text x="232" y="157" fill="#9ec9ec" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3.2">TECHNOLOGY  •  CREATIVITY  •  INNOVATION</text>
+</svg>
