@@ -429,6 +429,17 @@ body.lx-launching #lxLaunchBar{display:none!important}#lxCongratulations{positio
 
 /* Official logo displayed inside a clean circular frame without cropping the artwork */
 .brand img,.logo img,.lx-brand img{width:48px!important;height:48px!important;aspect-ratio:1/1;object-fit:contain!important;object-position:center;border-radius:50%;background:#fff;padding:3px;border:1px solid rgba(196,154,85,.65);display:block;flex:0 0 48px;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+
+/* Force the header brand mark into a true circular crop */
+.top a.brand img,.brand>img,.lx-brand>img{
+ width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;
+ aspect-ratio:1/1!important;display:block!important;flex:0 0 52px!important;
+ border-radius:50%!important;overflow:hidden!important;clip-path:circle(50%)!important;
+ object-fit:cover!important;object-position:center!important;padding:0!important;
+ background:#fff!important;border:2px solid rgba(196,154,85,.8)!important;
+ box-sizing:border-box!important;
+}
+
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
