@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101722">
-<title>Comic Details | MIND HARBOUR</title>
-<meta name="description" content="Explore comic stories, characters and episode updates at MIND HARBOUR.">
+<title>Comic Details | ASTRIX HARBOUR 24</title>
+<meta name="description" content="Explore comic stories, characters and episode updates at ASTRIX HARBOUR 24.">
 <link rel="canonical" href="https://loxasstore.cc.cd/comic/">
-<meta property="og:type" content="product"><meta property="og:site_name" content="Mind Harbour">
-<meta property="og:title" content="Explore Comics | MIND HARBOUR">
+<meta property="og:type" content="product"><meta property="og:site_name" content="ASTRIX HARBOUR 24">
+<meta property="og:title" content="Explore Comics | ASTRIX HARBOUR 24">
 <meta property="og:description" content="Discover comic stories, characters and episode updates.">
 <meta property="og:image" content="https://loxasstore.cc.cd/sukami-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="../">MIND HARBOUR</a><a href="../#catalog">← ALL COMICS</a></header>
+<header class="top"><a class="brand" href="../">ASTRIX HARBOUR 24</a><a href="../#catalog">← ALL COMICS</a></header>
 <main class="wrap" id="content"><p class="muted">Loading comic details…</p></main>
 <script>
 const SUPABASE_URL='https://cregysquzypjyplfzytp.supabase.co';
@@ -31,15 +31,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function countdown(date){const target=new Date(date).getTime();if(!Number.isFinite(target))return 'Date to be announced';const d=Math.max(0,target-Date.now()),days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);return d<=0?'The next episode is now due!':days+'d  '+hours+'h  '+mins+'m  '+secs+'s'}
 async function init(){
  const slug=new URLSearchParams(location.search).get('slug');
- if(!slug){root.innerHTML='<div class="error"><h1>Comic not found</h1><a href="../">Return to MIND HARBOUR</a></div>';return}
+ if(!slug){root.innerHTML='<div class="error"><h1>Comic not found</h1><a href="../">Return to ASTRIX HARBOUR 24</a></div>';return}
  const {data:p,error}=await db.from('sukami_comics').select('*').eq('slug',slug).maybeSingle();
- if(error||!p){root.innerHTML='<div class="error"><h1>Comic not found</h1><p class="muted">This comic may have been removed or the link is incorrect.</p><a href="../">Return to MIND HARBOUR</a></div>';return}
- document.title=p.title+' | MIND HARBOUR';
+ if(error||!p){root.innerHTML='<div class="error"><h1>Comic not found</h1><p class="muted">This comic may have been removed or the link is incorrect.</p><a href="../">Return to ASTRIX HARBOUR 24</a></div>';return}
+ document.title=p.title+' | ASTRIX HARBOUR 24';
  const chars=Array.isArray(p.character_gallery)?p.character_gallery:[];
  const soldOut=p.stock_quantity!==null&&p.stock_quantity!==undefined&&Number(p.stock_quantity)<=0;
  const canOrder=(p.available&&(!soldOut||p.preorder_enabled))||p.preorder_enabled;
  const stockText=soldOut?(p.preorder_enabled?'Pre-orders open':'Sold Out'):(p.stock_quantity==null?'Available':p.stock_quantity+' copies in stock');
- root.innerHTML='<div class="crumb"><a href="../">Home</a> / Comics / '+esc(p.title)+'</div><section class="hero"><img class="cover" src="'+esc(p.cover_url||'../sukami-cover.webp')+'" alt="'+esc(p.title)+' cover"><div><div class="eyebrow">MIND HARBOUR ORIGINAL COMIC</div><h1 class="title">'+esc(p.title)+'</h1><p class="desc">'+esc(p.description||'Discover this comic at MIND HARBOUR.')+'</p><div class="meta"><span class="pill">'+esc(p.page_count?p.page_count+' pages':'Page count coming soon')+'</span><span class="pill">'+esc(p.language||'Language not set')+'</span><span class="pill">'+esc(stockText)+'</span></div><div class="price">'+money(p.price)+'</div><button class="btn" id="orderBtn" '+(canOrder?'':'disabled')+'>'+(soldOut?(p.preorder_enabled?'PRE-ORDER':'SOLD OUT'):(p.available?'ORDER NOW':'PRE-ORDER'))+'</button></div></section><section class="section"><h2>Story</h2><div class="story">'+esc(p.story||p.description||'The story will be added soon.')+'</div></section><section class="section"><h2>Character Gallery</h2><div class="gallery">'+(chars.length?chars.map(c=>'<article class="character">'+(c.image_url?'<img src="'+esc(c.image_url)+'" alt="'+esc(c.name)+'">':'<div style="aspect-ratio:4/5;background:#e5e9ef"></div>')+'<div><h3>'+esc(c.name||'Character')+'</h3><p>'+esc(c.description||'')+'</p></div></article>').join(''):'<p class="muted">Character profiles will be added soon.</p>')+'</div></section><section class="section"><div class="countdown"><div><div class="eyebrow">UPCOMING RELEASE</div><h2 style="margin:5px 0">'+esc(p.next_episode_label||'Next Episode')+'</h2><div class="muted" style="color:#c9d3df">'+(p.next_episode_at?'Release countdown':'Release date coming soon')+'</div></div><strong id="timer">'+(p.next_episode_at?countdown(p.next_episode_at):'Coming soon')+'</strong></div></section>';
+ root.innerHTML='<div class="crumb"><a href="../">Home</a> / Comics / '+esc(p.title)+'</div><section class="hero"><img class="cover" src="'+esc(p.cover_url||'../sukami-cover.webp')+'" alt="'+esc(p.title)+' cover"><div><div class="eyebrow">ASTRIX HARBOUR 24 ORIGINAL COMIC</div><h1 class="title">'+esc(p.title)+'</h1><p class="desc">'+esc(p.description||'Discover this comic at ASTRIX HARBOUR 24.')+'</p><div class="meta"><span class="pill">'+esc(p.page_count?p.page_count+' pages':'Page count coming soon')+'</span><span class="pill">'+esc(p.language||'Language not set')+'</span><span class="pill">'+esc(stockText)+'</span></div><div class="price">'+money(p.price)+'</div><button class="btn" id="orderBtn" '+(canOrder?'':'disabled')+'>'+(soldOut?(p.preorder_enabled?'PRE-ORDER':'SOLD OUT'):(p.available?'ORDER NOW':'PRE-ORDER'))+'</button></div></section><section class="section"><h2>Story</h2><div class="story">'+esc(p.story||p.description||'The story will be added soon.')+'</div></section><section class="section"><h2>Character Gallery</h2><div class="gallery">'+(chars.length?chars.map(c=>'<article class="character">'+(c.image_url?'<img src="'+esc(c.image_url)+'" alt="'+esc(c.name)+'">':'<div style="aspect-ratio:4/5;background:#e5e9ef"></div>')+'<div><h3>'+esc(c.name||'Character')+'</h3><p>'+esc(c.description||'')+'</p></div></article>').join(''):'<p class="muted">Character profiles will be added soon.</p>')+'</div></section><section class="section"><div class="countdown"><div><div class="eyebrow">UPCOMING RELEASE</div><h2 style="margin:5px 0">'+esc(p.next_episode_label||'Next Episode')+'</h2><div class="muted" style="color:#c9d3df">'+(p.next_episode_at?'Release countdown':'Release date coming soon')+'</div></div><strong id="timer">'+(p.next_episode_at?countdown(p.next_episode_at):'Coming soon')+'</strong></div></section>';
  document.getElementById('orderBtn').onclick=()=>location.href='../?comic='+encodeURIComponent(p.id);
  if(p.next_episode_at)setInterval(()=>{const n=document.getElementById('timer');if(n)n.textContent=countdown(p.next_episode_at)},1000);
 }
