@@ -335,6 +335,8 @@ function startLiveOrderFallback(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&el('dashboard')&&!el('dashboard').classList.contains('hide'))pollLiveOrders()});
 window.addEventListener('focus',()=>{if(el('dashboard')&&!el('dashboard').classList.contains('hide'))pollLiveOrders()});
 async function showDashboard(){el('loginBox').classList.add('hide');el('dashboard').classList.remove('hide');await refresh();orders.forEach(o=>knownComicOrderIds.add(o.id));serviceOrders.forEach(o=>knownServiceOrderIds.add(o.id));platformOrders.forEach(o=>knownPlatformOrderIds.add(o.id));startLiveOrderFallback();try{subscribeToLiveOrders()}catch(e){console.warn('[ASTRIX HARBOUR 24 realtime unavailable; polling remains active]',e)}}
+/* Publish the core loader immediately, before any later optional scripts run. */
+window.showDashboard=showDashboard;
 
 const businessOrderGroups=[
  {id:'3677a29a-02dc-48ea-bd0c-bedaa8ab291e',slug:'digital',rows:'digitalOrdersRows',search:'digitalOrdersSearch',section:'digitalGoodsOrders'},
