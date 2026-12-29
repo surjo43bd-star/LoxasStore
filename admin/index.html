@@ -496,7 +496,9 @@ initialize();
    if(adminError)throw adminError;
    if(!admin){await client.auth.signOut();throw new Error('This account is not authorized as an administrator.');}
    message.textContent='Sign-in successful. Opening dashboard…';
-   location.reload();
+   if(typeof window.showDashboard!=='function')throw new Error('Dashboard loader is unavailable. Please refresh once and try again.');
+   await window.showDashboard();
+   message.textContent='Dashboard opened successfully.';
   }catch(error){
    message.textContent='Sign-in error: '+(error?.message||String(error));
    button.dataset.busy='no';button.disabled=false;
