@@ -469,6 +469,46 @@ body.lx-launching #lxLaunchBar{display:none!important}#lxCongratulations{positio
  .services-dropdown{position:fixed;top:112px;left:10px;right:10px;min-width:0}
 }
 
+
+
+/* Mobile navigation repair: keep all menu items within the viewport */
+@media (max-width: 900px) {
+  nav.top {
+    width:100%!important; height:auto!important; min-height:0!important;
+    box-sizing:border-box!important; display:flex!important;
+    flex-direction:row!important; align-items:center!important;
+    justify-content:space-between!important; flex-wrap:wrap!important;
+    gap:12px!important; padding:14px 5%!important; overflow:visible!important;
+  }
+  nav.top .brand { flex:1 1 100%!important; min-width:0!important; width:100%!important; }
+  nav.top .links {
+    display:flex!important; flex:1 1 100%!important; width:100%!important;
+    min-width:0!important; max-width:100%!important; box-sizing:border-box!important;
+    flex-wrap:wrap!important; align-items:center!important; justify-content:flex-start!important;
+    gap:10px 14px!important; padding:4px 0 8px!important;
+    overflow:visible!important; white-space:normal!important;
+  }
+  nav.top .links>a, nav.top .links>details, nav.top .links>button {
+    display:inline-flex!important; flex:0 0 auto!important;
+    max-width:100%!important; white-space:nowrap!important;
+  }
+  nav.top .links>a { font-size:10px!important; letter-spacing:.8px!important; }
+  nav.top .services-menu { position:relative!important; }
+  nav.top .services-dropdown {
+    position:absolute!important; top:calc(100% + 8px)!important; left:0!important; right:auto!important;
+    width:max-content!important; min-width:190px!important;
+    max-width:calc(100vw - 32px)!important; z-index:9999!important;
+  }
+}
+@media (max-width:480px) {
+  nav.top { padding:12px 5%!important; gap:9px!important; }
+  nav.top .brand img { width:48px!important; height:48px!important; flex-basis:48px!important; }
+  nav.top .brand span { font-size:11px!important; letter-spacing:1.5px!important; }
+  nav.top .links { gap:9px 12px!important; }
+  nav.top .links>a, nav.top .services-menu summary { font-size:9px!important; }
+  nav.top .links #navOrder { padding:9px 11px!important; font-size:9px!important; }
+}
+
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
